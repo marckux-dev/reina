@@ -8,13 +8,19 @@ import { getCollection } from 'astro:content';
 import { homeFaqsEn, homeFaqsRu } from '../../data/homeFaqs.ts';
 import FaqService from '../../components/FaqService.astro';
 import Testimonials from '../../components/Testimonials.astro';
+import { Image } from 'astro:assets';
+import { localLandings } from '../../data/localLandings';
+import pulidoBenidormImage from '../../assets/images/suelo-marmol-efecto-espejo-chalet-benidorm.webp';
+import pulidoAlteaImage from '../../assets/images/pulido-suelo-marmol-altea/coverImage/src.jpg';
+import cristalesBenidormImage from '../../assets/images/fachada-hotel-limpieza-cristales.webp';
+import industrialBenidormImage from '../../assets/images/techo-despues-limpieza-presion-benidorm.webp';
 
 export const getStaticPaths = (() => [
   { params: { lang: 'en' } },
   { params: { lang: 'ru' } },
 ]) satisfies GetStaticPaths;
 
-const { lang } = Astro.params;
+const { lang } = Astro.params as { lang: 'en' | 'ru' };
 const homeFaqs = lang === 'ru' ? homeFaqsRu : homeFaqsEn;
 
 const t = {
@@ -33,6 +39,9 @@ const t = {
     p3: 'We are based in La Nucia (Alicante), near tourist towns such as Benidorm, Altea and Calp. We provide services throughout the Costa Blanca, the Valencian Community, across Spain and internationally.',
     p4: 'With over 30 years of experience, we are backed by the trust of our clients and our commitment to the highest quality standards.',
     ourServices: 'Our Services',
+    zonesTitle: 'Services by area',
+    zonesIntro: 'See how we work in Benidorm and Altea, with real examples of each service.',
+    zonesMore: 'See the service in this area →',
   },
   ru: {
     metaTitle: 'Промышленная уборка и обработка полов в Аликанте',
@@ -49,8 +58,38 @@ const t = {
     p3: 'Мы находимся в Ла-Нусия (Аликанте), вблизи туристических городов Бенидорм, Альтея и Кальп. Оказываем услуги по всей Коста-Бланке, Валенсийскому сообществу, по всей Испании и на международном уровне.',
     p4: 'Более чем 30-летний опыт подтверждается доверием наших клиентов и нашей приверженностью самым высоким стандартам качества.',
     ourServices: 'Наши услуги',
+    zonesTitle: 'Услуги по районам',
+    zonesIntro: 'Узнайте, как мы работаем в Бенидорме и Альтее, на реальных примерах каждой услуги.',
+    zonesMore: 'Смотреть услугу в этом районе →',
   },
 }[lang];
+
+const zoneCards = {
+  'pulido-suelos-benidorm': {
+    image: pulidoBenidormImage,
+    en: { city: 'Benidorm', description: 'Marble and terrazzo in hotels, communities and homes.', alt: 'Mirror-finish polished marble floor in a villa in Benidorm' },
+    ru: { city: 'Бенидорм', description: 'Мрамор и терраццо в отелях, жилых комплексах и домах.', alt: 'Отполированный до зеркального блеска мраморный пол в вилле в Бенидорме' },
+  },
+  'pulido-suelos-altea': {
+    image: pulidoAlteaImage,
+    en: { city: 'Altea', description: 'Restoration of marble, travertine and natural stone.', alt: 'Travertine marble floor restored in the old town of Altea' },
+    ru: { city: 'Альтея', description: 'Реставрация мрамора, травертина и натурального камня.', alt: 'Отреставрированный пол из травертина в старом городе Альтеи' },
+  },
+  'limpieza-cristales-benidorm': {
+    image: cristalesBenidormImage,
+    en: { city: 'Benidorm', description: 'Hotel façades and hard-to-reach glazing.', alt: 'Glass façade of a hotel in Benidorm after cleaning' },
+    ru: { city: 'Бенидорм', description: 'Фасады отелей и труднодоступное остекление.', alt: 'Стеклянный фасад отеля в Бенидорме после мойки' },
+  },
+  'limpieza-industrial-benidorm': {
+    image: industrialBenidormImage,
+    en: { city: 'Benidorm', description: 'Technical cleaning of hotels and warehouses.', alt: 'Warehouse ceiling in Benidorm after pressure washing' },
+    ru: { city: 'Бенидорм', description: 'Техническая уборка отелей и складов.', alt: 'Потолок склада в Бенидорме после мойки под давлением' },
+  },
+} as const;
+const localServices = localLandings.map(l => {
+  const card = zoneCards[l.slug as keyof typeof zoneCards];
+  return { href: `/${lang}/${l.slug}/`, title: l.label[lang], image: card.image, ...card[lang] };
+});
 
 const collectionName = lang === 'ru' ? 'services-ru' : 'services-en';
 const services = (await getCollection(collectionName))
@@ -107,6 +146,38 @@ const services = (await getCollection(collectionName))
       </div>
       <div class="flex justify-center my-8">
         <ContactButton link={`/${lang}/contacto`} text={t.quote} />
+      </div>
+    </section>
+
+    <section class="bg-base-200 rounded-2xl px-6 py-12 mb-8" aria-labelledby="zonas-title">
+      <div class="max-w-3xl mx-auto text-center mb-8">
+        <p class="text-sm font-bold uppercase tracking-widest text-primary mb-2">Costa Blanca</p>
+        <h2 id="zonas-title" class="text-3xl font-bold mb-3">{t.zonesTitle}</h2>
+        <p class="text-base-content/70">{t.zonesIntro}</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        {localServices.map((service) => (
+          <a href={service.href} class="card bg-base-100 shadow-sm overflow-hidden group transition-shadow hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+            <figure class="h-44 overflow-hidden">
+              <Image
+                src={service.image}
+                alt={service.alt}
+                widths={[360, 560]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+                format="webp"
+                quality={65}
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </figure>
+            <div class="card-body gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-primary">{service.city}</span>
+              <h3 class="card-title text-lg leading-snug">{service.title}</h3>
+              <p class="text-sm text-base-content/70">{service.description}</p>
+              <span class="text-sm font-semibold text-primary mt-2">{t.zonesMore}</span>
+            </div>
+          </a>
+        ))}
       </div>
     </section>
 

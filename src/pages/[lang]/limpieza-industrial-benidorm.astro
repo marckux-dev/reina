@@ -1,0 +1,173 @@
+---
+import type { GetStaticPaths, ImageMetadata } from "astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import HeroService from "../../components/HeroService.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import TrabajosCiudad from "../../components/TrabajosCiudad.astro";
+import FaqService from "../../components/FaqService.astro";
+import ContactButton from "../../components/ContactButton.astro";
+
+export const getStaticPaths = (() => [
+  { params: { lang: "en" } },
+  { params: { lang: "ru" } },
+]) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as "en" | "ru";
+const p = `/${lang}`;
+const siteUrl = "https://reinamultiservicios.es";
+const pageUrl = `${siteUrl}${p}/limpieza-industrial-benidorm/`;
+
+const heroImage = "techo-despues-limpieza-presion-benidorm.webp";
+const imagesMap = import.meta.glob<ImageMetadata>(
+  "../../assets/images/*.{png,jpg,jpeg,webp,avif}",
+  { eager: true, import: "default" },
+);
+const heroImageMeta = imagesMap[`../../assets/images/${heroImage}`];
+
+const t = {
+  en: {
+    title: "Industrial Cleaning in Benidorm | Hotels and Warehouses",
+    description:
+      "Industrial cleaning in Benidorm for hotels and warehouses: technical carpets, ceilings and hard-to-maintain surfaces. See real jobs and request a quote.",
+    h1: "Industrial Cleaning in Benidorm",
+    subtitle:
+      "Technical cleaning in hotels and warehouses, with machinery and processes suited to each surface.",
+    serviceType: "Industrial cleaning",
+    crumbs: { home: "Home", services: "Services", parent: "Industrial Cleaning" },
+    body: [
+      `<p>Our <strong>industrial cleaning service in Benidorm</strong> is aimed at premises that need more than routine cleaning. We work in hotels and warehouses with large surfaces or materials that require specific machinery, products and procedures. Before starting, we assess the material, the type of dirt and the access conditions.</p>`,
+      `<h2>Technical carpet cleaning in hotels</h2>
+      <p>At the <a href="${p}/trabajos/limpieza-moqueta-hotel-benidorm/">MedPlaya Hotel Río Park</a> we cleaned woven PVC wall carpeting in corridors and circulation areas. The aim was to remove ingrained dirt without damaging the material or unnecessarily extending the drying time. Cleaning surfaces in a hotel is planned around guest movements and how each space is used.</p>`,
+      `<h2>Pressure washing in warehouses</h2>
+      <p>We have also carried out the <a href="${p}/trabajos/limpieza-agua-a-presion-techo-nave-benidorm/">pressure washing of a warehouse ceiling in Benidorm</a>. The job removed damp, mould and deposits built up in an area where conventional cleaning methods were not suitable. We choose the technique according to the surface and the type of residue, so the work is carried out in a controlled way.</p>`,
+      `<h2>One-off jobs and maintenance</h2>
+      <p>We can work on a specific area or design a periodic cleaning plan for high-traffic premises. Every proposal starts from the real needs of the property: surface, material, access and when the work areas are available. We serve Benidorm from our base in La Nucía and work throughout the rest of the Costa Blanca.</p>`,
+    ],
+    cta: "Request an industrial cleaning quote",
+    worksTitle: "Industrial cleaning jobs in Benidorm",
+    related: `<p>See all our <a href="${p}/servicios/limpieza-industrial/">industrial cleaning services</a>. For façades and large glazed surfaces, see our <a href="${p}/limpieza-cristales-benidorm/">window cleaning in Benidorm</a>; we also provide <a href="${p}/pulido-suelos-benidorm/">floor polishing in Benidorm</a>.</p>`,
+    faqTitle: "Frequently asked questions about industrial cleaning in Benidorm",
+    faqs: [
+      {
+        question: "What kind of industrial cleaning do you carry out in Benidorm?",
+        answer:
+          "We have carried out technical cleaning in hotels and warehouses in Benidorm, including deep cleaning of vinyl carpets and pressure washing an industrial ceiling. The method is adapted to the material and condition of each surface.",
+      },
+      {
+        question: "Can you work in a hotel that remains open?",
+        answer:
+          "We plan the job with the hotel manager to treat areas in phases and reduce disruption to guests and staff. The scope and schedule are agreed for each job.",
+      },
+      {
+        question: "How is a quote prepared?",
+        answer:
+          "We need to know the surface area, the material, its condition and the access conditions. With that information we can propose the procedure and prepare a quote tailored to the job.",
+      },
+    ],
+  },
+  ru: {
+    title: "Промышленная уборка в Бенидорме | Отели и склады",
+    description:
+      "Промышленная уборка в Бенидорме для отелей и складов: технические ковровые покрытия, потолки и сложные в уходе поверхности. Реальные работы и бесплатная смета.",
+    h1: "Промышленная уборка в Бенидорме",
+    subtitle:
+      "Техническая уборка в отелях и на складах с оборудованием и методами под каждую поверхность.",
+    serviceType: "Промышленная уборка",
+    crumbs: { home: "Главная", services: "Услуги", parent: "Промышленная уборка" },
+    body: [
+      `<p>Наша услуга <strong>промышленной уборки в Бенидорме</strong> предназначена для объектов, которым нужно больше, чем повседневная уборка. Мы работаем в отелях и на складах с большими площадями или материалами, требующими специального оборудования, средств и технологий. Перед началом работ оцениваем материал, тип загрязнения и условия доступа.</p>`,
+      `<h2>Чистка технических ковровых покрытий в отелях</h2>
+      <p>В <a href="${p}/trabajos/limpieza-moqueta-hotel-benidorm/">отеле MedPlaya Río Park</a> мы чистили настенные покрытия из плетёного ПВХ в коридорах и проходных зонах. Важно было удалить въевшуюся грязь, не повредив материал и не затягивая время высыхания. Уборка поверхностей в отеле планируется с учётом передвижения гостей и назначения каждого помещения.</p>`,
+      `<h2>Мойка под давлением на складах</h2>
+      <p>Мы также выполнили <a href="${p}/trabajos/limpieza-agua-a-presion-techo-nave-benidorm/">мойку под давлением потолка склада в Бенидорме</a>. Работа позволила удалить влагу, плесень и отложения в зоне, где обычные методы уборки не подходили. Технику выбираем в зависимости от поверхности и типа загрязнения, чтобы работать контролируемо.</p>`,
+      `<h2>Разовые работы и регулярное обслуживание</h2>
+      <p>Мы можем обработать отдельный участок или разработать план регулярной уборки для объектов с высокой проходимостью. Каждое предложение исходит из реальных потребностей объекта: площади, материала, доступа и времени, когда рабочие зоны свободны. Обслуживаем Бенидорм с нашей базы в Ла-Нусии и работаем по всей Коста-Бланке.</p>`,
+    ],
+    cta: "Запросить смету на промышленную уборку",
+    worksTitle: "Работы по промышленной уборке в Бенидорме",
+    related: `<p>Посмотрите все наши <a href="${p}/servicios/limpieza-industrial/">услуги промышленной уборки</a>. Для фасадов и больших стеклянных поверхностей — <a href="${p}/limpieza-cristales-benidorm/">мытьё окон в Бенидорме</a>; также выполняем <a href="${p}/pulido-suelos-benidorm/">полировку полов в Бенидорме</a>.</p>`,
+    faqTitle: "Частые вопросы о промышленной уборке в Бенидорме",
+    faqs: [
+      {
+        question: "Какую промышленную уборку вы выполняете в Бенидорме?",
+        answer:
+          "Мы выполняли техническую уборку в отелях и на складах Бенидорма, в том числе глубокую чистку виниловых ковровых покрытий и мойку под давлением промышленного потолка. Метод подбирается под материал и состояние каждой поверхности.",
+      },
+      {
+        question: "Можете ли вы работать в отеле, который продолжает принимать гостей?",
+        answer:
+          "Мы планируем работы вместе с руководством отеля, обрабатывая зоны поэтапно, чтобы свести к минимуму неудобства для гостей и персонала. Объём и график согласовываются для каждой работы.",
+      },
+      {
+        question: "Как составляется смета?",
+        answer:
+          "Нам нужно знать площадь, материал, его состояние и условия доступа. На основе этих данных мы предлагаем порядок работ и готовим смету под конкретную задачу.",
+      },
+    ],
+  },
+}[lang];
+---
+
+<MainLayout title={t.title} description={t.description} ogImage={heroImageMeta?.src}>
+  <main>
+    <HeroService title={t.h1} subtitle={t.subtitle} image={heroImage} />
+
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        "name": t.h1,
+        "serviceType": t.serviceType,
+        "description": t.description,
+        "provider": {
+          "@type": "LocalBusiness",
+          "@id": `${siteUrl}/#localbusiness`,
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Benidorm",
+          "containedInPlace": { "@type": "AdministrativeArea", "name": "Alicante" },
+        },
+        "url": pageUrl,
+      })}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": t.crumbs.home, "item": `${siteUrl}${p}/` },
+          { "@type": "ListItem", "position": 2, "name": t.crumbs.services, "item": `${siteUrl}${p}/servicios/` },
+          { "@type": "ListItem", "position": 3, "name": t.crumbs.parent, "item": `${siteUrl}${p}/servicios/limpieza-industrial/` },
+          { "@type": "ListItem", "position": 4, "name": t.h1, "item": pageUrl },
+        ],
+      })}
+    />
+
+    <Breadcrumb crumbs={[
+      { name: t.crumbs.home, href: `${p}/` },
+      { name: t.crumbs.services, href: `${p}/servicios/` },
+      { name: t.crumbs.parent, href: `${p}/servicios/limpieza-industrial/` },
+      { name: t.h1 },
+    ]} />
+
+    <div class="service-content trabajo-content">
+      <Fragment set:html={t.body.join("\n")} />
+
+      <div class="not-prose my-8 flex justify-center">
+        <ContactButton link={`${p}/contacto/`} text={t.cta} />
+      </div>
+    </div>
+
+    <TrabajosCiudad city="Benidorm" service="limpieza-industrial" title={t.worksTitle} />
+
+    <section class="service-content" set:html={t.related} />
+
+    <FaqService faqs={t.faqs} title={t.faqTitle} />
+  </main>
+</MainLayout>

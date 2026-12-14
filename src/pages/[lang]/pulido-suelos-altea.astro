@@ -1,0 +1,221 @@
+---
+import type { GetStaticPaths, ImageMetadata } from "astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import HeroService from "../../components/HeroService.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import TrabajosCiudad from "../../components/TrabajosCiudad.astro";
+import ParallaxService from "../../components/ParallaxService.astro";
+import FaqService from "../../components/FaqService.astro";
+import ContactButton from "../../components/ContactButton.astro";
+
+export const getStaticPaths = (() => [
+  { params: { lang: "en" } },
+  { params: { lang: "ru" } },
+]) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as "en" | "ru";
+const p = `/${lang}`;
+const siteUrl = "https://reinamultiservicios.es";
+const pageUrl = `${siteUrl}${p}/pulido-suelos-altea/`;
+
+const heroImage = "pulido-suelo-marmol-altea/coverImage/src.jpg";
+const ogImageName = "suelo-marmol-blanco-pulido-tras-reforma.webp";
+const imagesMap = import.meta.glob<ImageMetadata>(
+  "../../assets/images/*.{png,jpg,jpeg,webp,avif}",
+  { eager: true, import: "default" },
+);
+const ogImageMeta = imagesMap[`../../assets/images/${ogImageName}`];
+
+const t = {
+  en: {
+    title: "Floor Polishing in Altea | Marble, Travertine and Natural Stone",
+    description:
+      "Floor polishing, crystallising and restoration in Altea: marble, travertine and natural stone in homes, Altea Hills villas and residential communities. Free site visit.",
+    h1: "Floor Polishing and Restoration in Altea",
+    subtitle:
+      "We polish, crystallise and restore marble, travertine and natural stone in homes and communities across Altea.",
+    serviceName: "Floor polishing and restoration in Altea",
+    serviceType: "Floor polishing",
+    crumbs: { home: "Home", services: "Services", parent: "Polishing & Crystallising", page: "Floor polishing in Altea" },
+    body: [
+      `<p>At <strong>Reina Multiservicios</strong> we carry out <strong>floor polishing, crystallising and restoration in Altea</strong>. We work on marble, travertine, limestone, terrazzo and natural stone, restoring the evenness and original appearance of each floor through grinding, regrouting, diamond polishing and protective treatments. We are based in La Nucía, very close to Altea, and work both in the old town and in the hillside developments.</p>`,
+      `<p>With more than 30 years of experience, we adapt every job to the material and style of the property: from a matt finish that respects the character of a historic house to a high-gloss crystallised finish in a contemporary villa.</p>`,
+      `<h2>Marble and natural stone polishing in Altea</h2>
+      <p><strong>Marble polishing in Altea</strong> restores a smooth, continuous surface to floors marked by scratches, scuffs and wear. On <strong>natural stone and limestone</strong> floors, very common in Altea's architecture, we use specific abrasives and products, as these materials behave differently from marble and require more careful treatment.</p>`,
+      `<h2>Travertine floor restoration in the old town</h2>
+      <p>In <strong>Altea's old town</strong> we have restored <strong>travertine marble</strong> floors with open joints, pores and stains built up over decades. The process includes grinding, filling and regrouting holes and joints, progressive polishing and a <strong>water-repellent treatment</strong> that protects against damp and makes daily cleaning easier, without altering the texture or natural veining of the stone.</p>`,
+      `<h2>Crystallising and buffing: gloss or matt finish</h2>
+      <p>Depending on the result you want, we apply <strong>crystallising</strong>, which adds a glossy, hard-wearing protective layer, or lighter <strong>buffing</strong> for maintenance. We can also leave a <strong>matt or satin</strong> finish, the option that best suits stone houses and traditional Mediterranean style.</p>`,
+      `<h2>Floor polishing in Altea Hills villas</h2>
+      <p>In <strong>Altea Hills</strong>, Sierra de Altea and La Vella we polish and crystallise large areas of marble and stone in high-end homes. We work in phases so that rooms remain usable during the job, and the floor can be walked on the same day.</p>`,
+      `<h2>Residential communities and apartments</h2>
+      <p>In entrances, landings and communal areas of Altea buildings we restore marble and terrazzo floors worn by foot traffic and propose a periodic maintenance plan, with an itemised quote for the owners' committee or property manager.</p>`,
+      `<h2>Areas we cover in Altea</h2>
+      <p>We work throughout the municipality: the old town, Altea la Vella, Altea Hills, Sierra de Altea, the harbour area and Bellaguarda. We also work regularly in <a href="${p}/pulido-suelos-benidorm/">Benidorm</a>, La Nucía, Calpe, l'Alfàs del Pi, Callosa d'en Sarrià and Alicante city.</p>`,
+    ],
+    cta: "Request a floor polishing quote in Altea",
+    worksTitle: "Floor polishing jobs completed in Altea",
+    slogan: "Altea floors restored with precision",
+    related: `<p>Looking for a different treatment? See our general <a href="${p}/servicios/pulido-cristalizado-superficies/">surface polishing and crystallising</a> service, or our <a href="${p}/servicios/tratamientos-superficies/">floor and surface treatments</a> and <a href="${p}/servicios/limpieza-cristales/">window cleaning</a> services in Altea and the Costa Blanca.</p>`,
+    faqTitle: "Frequently asked questions about floor polishing in Altea",
+    faqs: [
+      {
+        question: "Can you restore a travertine or natural stone floor in Altea?",
+        answer:
+          "Yes. Travertine, limestone and natural stone floors are common in Altea's old town and in villas in the area. These materials are more porous and delicate than standard marble. We grind, fill and regrout joints and pores, polish progressively and apply a protective water-repellent treatment, respecting the original character of the floor.",
+      },
+      {
+        question: "Can I have a matt finish instead of a gloss?",
+        answer:
+          "Yes. We adjust the polishing grit and the final treatment to achieve anything from a matt or satin finish, which suits historic and rustic-style homes, to a high-gloss mirror crystallised finish. We decide together during the site visit, depending on the material and the style of the house.",
+      },
+      {
+        question: "Do you work in villas in Altea Hills?",
+        answer:
+          "Yes. We polish and crystallise large areas of marble and stone in villas in Altea Hills, Sierra de Altea and La Vella, and we coordinate the work with the household staff or the property's maintenance company to minimise disruption.",
+      },
+      {
+        question: "How much does it cost to polish a floor in Altea?",
+        answer:
+          "It depends on the floor area, the material, the condition of the floor and the process required. We carry out a free site visit in Altea to assess the floor and give you a fixed, no-obligation quote.",
+      },
+      {
+        question: "Does polishing create a lot of dust inside the home?",
+        answer:
+          "We use machines with dust extraction systems that capture most of the dust during grinding and polishing. We also protect furniture and doorways, so the job is carried out as cleanly as possible.",
+      },
+    ],
+  },
+  ru: {
+    title: "Полировка полов в Альтее | Мрамор, травертин и натуральный камень",
+    description:
+      "Полировка, кристаллизация и реставрация полов в Альтее: мрамор, травертин и натуральный камень в домах, виллах Альтея-Хиллз и жилых комплексах. Бесплатный выезд специалиста.",
+    h1: "Полировка и реставрация полов в Альтее",
+    subtitle:
+      "Полируем, кристаллизуем и реставрируем мрамор, травертин и натуральный камень в домах и жилых комплексах Альтеи.",
+    serviceName: "Полировка и реставрация полов в Альтее",
+    serviceType: "Полировка полов",
+    crumbs: { home: "Главная", services: "Услуги", parent: "Полировка и кристаллизация", page: "Полировка полов в Альтее" },
+    body: [
+      `<p><strong>Reina Multiservicios</strong> выполняет <strong>полировку, кристаллизацию и реставрацию полов в Альтее</strong>. Мы работаем с мрамором, травертином, известняком, терраццо и натуральным камнем, возвращая каждому покрытию ровность и первоначальный вид с помощью шлифовки, затирки швов, алмазной полировки и защитной обработки. Мы находимся в Ла-Нусии, совсем рядом с Альтеей, и работаем как в старом городе, так и в жилых комплексах на склонах.</p>`,
+      `<p>Более 30 лет опыта позволяют нам подбирать обработку под материал и стиль дома: от матовой поверхности, сохраняющей характер исторического здания, до кристаллизации с высоким глянцем в современной вилле.</p>`,
+      `<h2>Полировка мрамора и натурального камня в Альтее</h2>
+      <p><strong>Полировка мрамора в Альтее</strong> возвращает гладкую, цельную поверхность полам с царапинами, потёртостями и износом. Для полов из <strong>натурального камня и известняка</strong>, характерных для архитектуры Альтеи, мы используем специальные абразивы и средства: эти материалы ведут себя иначе, чем мрамор, и требуют более бережной обработки.</p>`,
+      `<h2>Реставрация травертиновых полов в старом городе</h2>
+      <p>В <strong>старом городе Альтеи</strong> мы реставрировали полы из <strong>травертина</strong> с раскрывшимися швами, порами и пятнами, накопившимися за десятилетия. Работа включает шлифовку, заполнение и затирку пор и швов, поэтапную полировку и <strong>гидрофобную пропитку</strong>, которая защищает от влаги и облегчает ежедневную уборку, не меняя текстуру и природный рисунок камня.</p>`,
+      `<h2>Кристаллизация и натирка: глянец или мат</h2>
+      <p>В зависимости от желаемого результата мы выполняем <strong>кристаллизацию</strong>, создающую блестящий и прочный защитный слой, или более лёгкую <strong>натирку</strong> для поддержания покрытия. Можно также получить <strong>матовую или сатиновую</strong> поверхность — лучший вариант для каменных домов в традиционном средиземноморском стиле.</p>`,
+      `<h2>Полировка полов в виллах Альтея-Хиллз</h2>
+      <p>В <strong>Альтея-Хиллз</strong>, Сьерра-де-Альтея и Ла-Велье мы полируем и кристаллизуем большие площади мрамора и камня в домах премиум-класса. Работаем поэтапно, чтобы помещениями можно было пользоваться во время работ, и сдаём пол готовым к хождению в тот же день.</p>`,
+      `<h2>Жилые комплексы и апартаменты</h2>
+      <p>В подъездах, на лестничных площадках и в местах общего пользования жилых домов Альтеи мы восстанавливаем изношенные полы из мрамора и терраццо и предлагаем план регулярного обслуживания со сметой с подробной разбивкой для собрания собственников или управляющего.</p>`,
+      `<h2>Где мы работаем в Альтее</h2>
+      <p>Обслуживаем весь муниципалитет: старый город, Альтея-ла-Велья, Альтея-Хиллз, Сьерра-де-Альтея, район порта и Бельягуарда. Также регулярно работаем в <a href="${p}/pulido-suelos-benidorm/">Бенидорме</a>, Ла-Нусии, Кальпе, Л'Альфас-дель-Пи, Кальоса-д'эн-Сарриа и Аликанте.</p>`,
+    ],
+    cta: "Запросить смету на полировку в Альтее",
+    worksTitle: "Выполненные работы по полировке в Альтее",
+    slogan: "Полы Альтеи, отреставрированные с точностью",
+    related: `<p>Ищете другую обработку? Посмотрите нашу общую услугу <a href="${p}/servicios/pulido-cristalizado-superficies/">полировки и кристаллизации поверхностей</a>, а также <a href="${p}/servicios/tratamientos-superficies/">обработку полов и поверхностей</a> и <a href="${p}/servicios/limpieza-cristales/">мытьё окон</a> в Альтее и на Коста-Бланке.</p>`,
+    faqTitle: "Частые вопросы о полировке полов в Альтее",
+    faqs: [
+      {
+        question: "Можете ли вы отреставрировать пол из травертина или натурального камня в Альтее?",
+        answer:
+          "Да. В старом городе Альтеи и в виллах района часто встречаются полы из травертина, известняка и натурального камня — более пористых и деликатных материалов, чем обычный мрамор. Мы выполняем шлифовку, заполнение и затирку швов и пор, поэтапную полировку и защитную гидрофобную пропитку, сохраняя первоначальный характер покрытия.",
+      },
+      {
+        question: "Можно ли получить матовую поверхность вместо глянца?",
+        answer:
+          "Да. Мы подбираем зернистость полировки и тип финишной обработки, чтобы получить любой результат: от матовой или сатиновой поверхности, которая подходит для исторических домов и домов в деревенском стиле, до зеркальной кристаллизации с высоким глянцем. Решение принимаем вместе с вами на выезде, исходя из материала и стиля дома.",
+      },
+      {
+        question: "Вы работаете в виллах Альтея-Хиллз?",
+        answer:
+          "Да. Мы полируем и кристаллизуем большие площади мрамора и камня в виллах Альтея-Хиллз, Сьерра-де-Альтея и Ла-Вельи и согласовываем работы с персоналом дома или обслуживающей компанией, чтобы свести неудобства к минимуму.",
+      },
+      {
+        question: "Сколько стоит полировка пола в Альтее?",
+        answer:
+          "Это зависит от площади, материала, состояния пола и необходимого процесса. Мы бесплатно выезжаем на объект в Альтее, оцениваем покрытие и составляем фиксированную смету без обязательств.",
+      },
+      {
+        question: "Много ли пыли от полировки внутри дома?",
+        answer:
+          "Мы используем машины с системой пылеудаления, которая собирает большую часть пыли при шлифовке и полировке. Кроме того, защищаем мебель и проходы, чтобы работы прошли максимально чисто.",
+      },
+    ],
+  },
+}[lang];
+---
+
+<MainLayout title={t.title} description={t.description} ogImage={ogImageMeta?.src}>
+  <main>
+    <HeroService title={t.h1} subtitle={t.subtitle} image={heroImage} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        "name": t.serviceName,
+        "serviceType": t.serviceType,
+        "description": t.description,
+        "provider": {
+          "@type": "LocalBusiness",
+          "@id": `${siteUrl}/#localbusiness`,
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Altea",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Alicante",
+          },
+        },
+        "url": pageUrl,
+      })}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": t.crumbs.home, "item": `${siteUrl}${p}/` },
+          { "@type": "ListItem", "position": 2, "name": t.crumbs.services, "item": `${siteUrl}${p}/servicios/` },
+          { "@type": "ListItem", "position": 3, "name": t.crumbs.parent, "item": `${siteUrl}${p}/servicios/pulido-cristalizado-superficies/` },
+          { "@type": "ListItem", "position": 4, "name": t.crumbs.page, "item": pageUrl },
+        ],
+      })}
+    />
+
+    <Breadcrumb
+      crumbs={[
+        { name: t.crumbs.home, href: `${p}/` },
+        { name: t.crumbs.services, href: `${p}/servicios/` },
+        { name: t.crumbs.parent, href: `${p}/servicios/pulido-cristalizado-superficies/` },
+        { name: t.crumbs.page },
+      ]}
+    />
+
+    <div class="service-content trabajo-content">
+      <Fragment set:html={t.body.join("\n")} />
+
+      <div class="not-prose my-8 flex justify-center">
+        <ContactButton link={`${p}/contacto/`} text={t.cta} />
+      </div>
+    </div>
+
+    <TrabajosCiudad city="Altea" title={t.worksTitle} />
+
+    <ParallaxService
+      image="suelo-marmol-blanco-pulido-tras-reforma.webp"
+      slogan={t.slogan}
+    />
+
+    <section class="service-content" set:html={t.related} />
+
+    <FaqService faqs={t.faqs} title={t.faqTitle} />
+  </main>
+</MainLayout>

@@ -49,6 +49,11 @@ Referenced from frontmatter as bare paths under `src/assets/images/` (Keystatic 
 ### Routing
 ```
 /, /servicios/, /servicios/[slug]/, /trabajos/, /trabajos/[slug]/, /sobre-nosotros/, /contacto/
+/pulido-suelos-benidorm/, /pulido-suelos-altea/, /limpieza-cristales-benidorm/, /limpieza-industrial-benidorm/
+                     local (city + service) landings, hand-written .astro pages with EN/RU mirrors in
+                     src/pages/[lang]/. Registered in src/data/localLandings.ts, which drives the home
+                     "zonas" cards (EN/RU), the trabajo → landing links and TrabajosCiudad. A new landing
+                     must be added there.
 /gracias/            post-contact redirect (excluded from sitemap)
 /legal/*             aviso-legal, politica-privacidad, politica-cookies (excluded from sitemap)
 /en/*, /ru/*         localized mirror of all of the above (src/pages/[lang]/)

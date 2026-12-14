@@ -1,0 +1,173 @@
+---
+import type { GetStaticPaths, ImageMetadata } from "astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import HeroService from "../../components/HeroService.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import TrabajosCiudad from "../../components/TrabajosCiudad.astro";
+import FaqService from "../../components/FaqService.astro";
+import ContactButton from "../../components/ContactButton.astro";
+
+export const getStaticPaths = (() => [
+  { params: { lang: "en" } },
+  { params: { lang: "ru" } },
+]) satisfies GetStaticPaths;
+
+const lang = Astro.params.lang as "en" | "ru";
+const p = `/${lang}`;
+const siteUrl = "https://reinamultiservicios.es";
+const pageUrl = `${siteUrl}${p}/limpieza-cristales-benidorm/`;
+
+const heroImage = "fachada-hotel-limpieza-cristales.webp";
+const imagesMap = import.meta.glob<ImageMetadata>(
+  "../../assets/images/*.{png,jpg,jpeg,webp,avif}",
+  { eager: true, import: "default" },
+);
+const heroImageMeta = imagesMap[`../../assets/images/${heroImage}`];
+
+const t = {
+  en: {
+    title: "Window Cleaning in Benidorm | Façades and Hotels",
+    description:
+      "Professional window cleaning in Benidorm for hotels and buildings: glass façades, hard-to-reach areas and regular maintenance.",
+    h1: "Window Cleaning in Benidorm",
+    subtitle:
+      "Hotel façades, large glazed areas and hard-to-reach spaces, with equipment suited to each building.",
+    serviceType: "Window cleaning",
+    crumbs: { home: "Home", services: "Services", parent: "Window Cleaning" },
+    body: [
+      `<p>We clean <strong>windows in Benidorm</strong> for hotels and buildings with large glazed surfaces. Façades, glass enclosures and hard-to-reach interior areas call for a different approach from an ordinary window: we study the access, choose the machinery and coordinate the job around the building's activity.</p>`,
+      `<h2>Glass façades and hotels</h2>
+      <p>On the <a href="${p}/trabajos/limpieza-cristales-fachada-hotel-benidorm/">façade of the Hotel Flamingo Oasis in Benidorm</a> we cleaned large glass panels, skylights and panoramic areas using an aerial work platform. Careful planning allowed us to cover every surface without interrupting the hotel's activity. For buildings in continuous use, we can also organise regular cleaning focused on the areas that get dirty fastest.</p>`,
+      `<h2>High-level glass and hard-to-access spaces</h2>
+      <p>Some interior glazing cannot be reached with a standard platform. At the <a href="${p}/trabajos/limpiezas-en-altura-alicante/">Grand Hotel Luxor Terra Mítica</a> we used a spider lift to reach the glass in a lobby and other difficult areas. Depending on the space, we can also use articulated booms or scissor lifts.</p>`,
+      `<h2>A service tailored to each building</h2>
+      <p>The size of the glass, its location and whether machinery can reach it determine how we approach each job. We use professional equipment and, where appropriate, purified water cleaning to avoid limescale marks. We handle both one-off jobs and ongoing maintenance in Benidorm and nearby towns on the Costa Blanca.</p>`,
+    ],
+    cta: "Request a window cleaning quote",
+    worksTitle: "Window cleaning completed in Benidorm",
+    related: `<p>See our general <a href="${p}/servicios/limpieza-cristales/">window cleaning service</a> or discover our <a href="${p}/servicios/trabajos-altura/">work at height</a>. If you also need to look after other surfaces in the building, we provide <a href="${p}/limpieza-industrial-benidorm/">industrial cleaning in Benidorm</a>.</p>`,
+    faqTitle: "Frequently asked questions about window cleaning in Benidorm",
+    faqs: [
+      {
+        question: "Do you clean glass façades of hotels in Benidorm?",
+        answer:
+          "Yes. We have worked on façades, skylights and panoramic areas of hotels in Benidorm. We assess access and organise the job so that it interferes as little as possible with the building's activity.",
+      },
+      {
+        question: "Can you reach glass at height or in difficult interior spaces?",
+        answer:
+          "We have aerial work platforms and a spider lift for hard-to-access areas such as façades and atriums. We choose the equipment after reviewing the conditions of each space.",
+      },
+      {
+        question: "Do you offer regular window cleaning?",
+        answer:
+          "Yes. We can schedule maintenance of glazing and façades according to how the building is used and how often the client needs it.",
+      },
+    ],
+  },
+  ru: {
+    title: "Мытьё окон в Бенидорме | Фасады и отели",
+    description:
+      "Профессиональное мытьё окон и стёкол в Бенидорме для отелей и зданий: стеклянные фасады, труднодоступные зоны и регулярное обслуживание.",
+    h1: "Мытьё окон и стёкол в Бенидорме",
+    subtitle:
+      "Фасады отелей, большие остеклённые поверхности и труднодоступные места — с оборудованием под каждое здание.",
+    serviceType: "Мытьё окон",
+    crumbs: { home: "Главная", services: "Услуги", parent: "Мытьё окон" },
+    body: [
+      `<p>Мы выполняем <strong>мытьё окон и стёкол в Бенидорме</strong> в отелях и зданиях с большими остеклёнными поверхностями. Фасады, стеклянные ограждения и труднодоступные внутренние зоны требуют иного подхода, чем обычное окно: мы изучаем доступ, подбираем технику и согласовываем работы с режимом работы здания.</p>`,
+      `<h2>Стеклянные фасады и отели</h2>
+      <p>На <a href="${p}/trabajos/limpieza-cristales-fachada-hotel-benidorm/">фасаде отеля Flamingo Oasis в Бенидорме</a> мы мыли большие стеклянные панели, световые фонари и панорамные зоны с подъёмной платформы. Продуманное планирование позволило обработать все поверхности, не останавливая работу отеля. Для зданий, которые работают без перерыва, можем организовать регулярную мойку с упором на зоны, которые загрязняются быстрее всего.</p>`,
+      `<h2>Стёкла на высоте и труднодоступные места</h2>
+      <p>К некоторым внутренним остеклениям невозможно подобраться с обычной платформой. В <a href="${p}/trabajos/limpiezas-en-altura-alicante/">Grand Hotel Luxor Terra Mítica</a> мы использовали паукообразный подъёмник, чтобы добраться до стёкол в холле и других сложных зонах. В зависимости от пространства применяем также коленчатые и ножничные подъёмники.</p>`,
+      `<h2>Услуга под каждое здание</h2>
+      <p>Размер стекла, его расположение и возможность подъехать техникой определяют, как мы выполняем каждую работу. Мы используем профессиональное оборудование и, когда это уместно, мойку осмотической водой, чтобы не оставалось известковых разводов. Выполняем как разовые работы, так и регулярное обслуживание в Бенидорме и соседних городах Коста-Бланки.</p>`,
+    ],
+    cta: "Запросить смету на мытьё окон",
+    worksTitle: "Выполненные работы по мытью окон в Бенидорме",
+    related: `<p>Посмотрите нашу общую <a href="${p}/servicios/limpieza-cristales/">услугу мытья окон</a> или узнайте о <a href="${p}/servicios/trabajos-altura/">высотных работах</a>. Если нужно позаботиться и о других поверхностях здания, мы выполняем <a href="${p}/limpieza-industrial-benidorm/">промышленную уборку в Бенидорме</a>.</p>`,
+    faqTitle: "Частые вопросы о мытье окон в Бенидорме",
+    faqs: [
+      {
+        question: "Вы моете стеклянные фасады отелей в Бенидорме?",
+        answer:
+          "Да. Мы работали на фасадах, световых фонарях и панорамных зонах отелей Бенидорма. Оцениваем доступ и организуем работы так, чтобы как можно меньше мешать работе здания.",
+      },
+      {
+        question: "Можете ли вы добраться до стёкол на высоте или в сложных внутренних помещениях?",
+        answer:
+          "У нас есть подъёмные платформы и паукообразный подъёмник для труднодоступных зон, таких как фасады и атриумы. Оборудование выбираем после осмотра условий каждого помещения.",
+      },
+      {
+        question: "Вы предлагаете регулярное мытьё окон?",
+        answer:
+          "Да. Можем спланировать обслуживание остекления и фасадов в зависимости от использования здания и нужной клиенту периодичности.",
+      },
+    ],
+  },
+}[lang];
+---
+
+<MainLayout title={t.title} description={t.description} ogImage={heroImageMeta?.src}>
+  <main>
+    <HeroService title={t.h1} subtitle={t.subtitle} image={heroImage} />
+
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        "name": t.h1,
+        "serviceType": t.serviceType,
+        "description": t.description,
+        "provider": {
+          "@type": "LocalBusiness",
+          "@id": `${siteUrl}/#localbusiness`,
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Benidorm",
+          "containedInPlace": { "@type": "AdministrativeArea", "name": "Alicante" },
+        },
+        "url": pageUrl,
+      })}
+    />
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": t.crumbs.home, "item": `${siteUrl}${p}/` },
+          { "@type": "ListItem", "position": 2, "name": t.crumbs.services, "item": `${siteUrl}${p}/servicios/` },
+          { "@type": "ListItem", "position": 3, "name": t.crumbs.parent, "item": `${siteUrl}${p}/servicios/limpieza-cristales/` },
+          { "@type": "ListItem", "position": 4, "name": t.h1, "item": pageUrl },
+        ],
+      })}
+    />
+
+    <Breadcrumb crumbs={[
+      { name: t.crumbs.home, href: `${p}/` },
+      { name: t.crumbs.services, href: `${p}/servicios/` },
+      { name: t.crumbs.parent, href: `${p}/servicios/limpieza-cristales/` },
+      { name: t.h1 },
+    ]} />
+
+    <div class="service-content trabajo-content">
+      <Fragment set:html={t.body.join("\n")} />
+
+      <div class="not-prose my-8 flex justify-center">
+        <ContactButton link={`${p}/contacto/`} text={t.cta} />
+      </div>
+    </div>
+
+    <TrabajosCiudad city="Benidorm" service="limpieza-cristales" title={t.worksTitle} />
+
+    <section class="service-content" set:html={t.related} />
+
+    <FaqService faqs={t.faqs} title={t.faqTitle} />
+  </main>
+</MainLayout>

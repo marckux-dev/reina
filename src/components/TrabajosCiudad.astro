@@ -2,24 +2,34 @@
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import { defaultLang, type Language } from "../i18n/ui";
 
 interface Props {
-  /** Ciudad tal y como aparece en el frontmatter de los trabajos (ej. "Benidorm"). */
+  /** Ciudad tal y como aparece en el frontmatter de los trabajos en español (ej. "Benidorm"). */
   city: string;
   /** Slug del servicio para filtrar (por defecto, pulido y cristalizado). */
   service?: string;
   title?: string;
 }
 
+const lang = (Astro.currentLocale ?? defaultLang) as Language;
 const {
   city,
   service = "pulido-cristalizado-superficies",
   title = `Trabajos de pulido realizados en ${city}`,
 } = Astro.props;
 
-const trabajos = (await getCollection("trabajos"))
+// El filtro se hace siempre sobre la colección en español (en ruso la ciudad va traducida);
+// en EN/RU se muestran las entradas traducidas con el mismo slug.
+const matching = (await getCollection("trabajos"))
   .filter((t) => t.data.city === city && t.data.service === service)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const localized =
+  lang === defaultLang
+    ? null
+    : new Map((await getCollection(lang === "en" ? "trabajos-en" : "trabajos-ru")).map((t) => [t.slug, t]));
+const trabajos = matching.map((t) => localized?.get(t.slug) ?? t);
+const urlPrefix = lang === defaultLang ? "" : `/${lang}`;
 
 const images = import.meta.glob<ImageMetadata>(
   "../assets/images/**/*.{png,jpg,jpeg,webp,avif}",
@@ -40,7 +50,7 @@ function resolveCover(src: string): ImageMetadata | undefined {
           const cover = resolveCover(trabajo.data.coverImage.src);
           return (
             <a
-              href={`/trabajos/${trabajo.slug}/`}
+              href={`${urlPrefix}/trabajos/${trabajo.slug}/`}
               class="relative overflow-hidden w-full rounded-xl shadow-sm h-40 lg:h-48 group cursor-pointer block"
             >
               {cover && (
