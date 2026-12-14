@@ -8,6 +8,7 @@ import HeroService from '../../components/HeroService.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import Gallery from '../../components/Gallery.astro';
 import InstagramReel from '../../components/InstagramReel.astro';
+import { findLocalLanding } from '../../data/localLandings';
 
 export const getStaticPaths = (async () => {
   const trabajos = await getCollection('trabajos');
@@ -38,6 +39,9 @@ const galleryMeta = (data.gallery ?? []).map(img => ({
 
 const siteUrl = 'https://reinamultiservicios.es';
 const pageUrl = `${siteUrl}/trabajos/${entry.slug}/`;
+
+// Landing local de la misma ciudad y servicio (si existe).
+const localLanding = findLocalLanding(data.city, data.service);
 ---
 
 <MainLayout
@@ -146,6 +150,13 @@ const pageUrl = `${siteUrl}/trabajos/${entry.slug}/`;
       <p class="text-base-content/70 mb-8 max-w-xl mx-auto">
         Realizamos visitas técnicas sin compromiso. Cuéntanos tu proyecto y te enviamos presupuesto.
       </p>
+      {localLanding && (
+        <p class="text-base-content/70 -mt-4 mb-8 max-w-xl mx-auto">
+          Más información sobre nuestro servicio de
+          <a href={`/${localLanding.slug}/`} class="link link-primary font-semibold">{localLanding.inline.es}</a>:
+          proceso de trabajo, zonas donde trabajamos y preguntas frecuentes.
+        </p>
+      )}
       <div class="flex flex-wrap justify-center gap-4">
         <a href="/contacto/" class="btn btn-primary">Solicitar presupuesto</a>
         <a href={`/servicios/${data.service}/`} class="btn btn-outline">
