@@ -26,11 +26,27 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const data = entry.data;
 
+const ruCityPrepositional: Record<string, string> = {
+  'Бенидорм': 'в Бенидорме',
+  'Альтея': 'в Альтее',
+  'Аликанте': 'в Аликанте',
+};
+
+function getRuInCity(city: string): string {
+  const form = ruCityPrepositional[city];
+  if (!form) {
+    throw new Error(
+      `Missing Russian prepositional form for city "${city}" in src/pages/[lang]/trabajos/[slug].astro. Add it to ruCityPrepositional.`
+    );
+  }
+  return form;
+}
+
 const t = {
   en: {
     home: 'Home', works: 'Works',
     ctaTitle: (city: string) => `Do you need this service in ${city} or nearby?`,
-    ctaDesc: 'We carry out technical visits with no commitment. Tell us about your project and we will send you a quote.',
+    ctaDesc: 'We carry out no-obligation site visits. Tell us about your project and we will send you a quote.',
     ctaQuote: 'Request a quote',
     ctaService: 'See service:',
     landingIntro: 'Find out more about our',
@@ -38,8 +54,8 @@ const t = {
   },
   ru: {
     home: 'Главная', works: 'Работы',
-    ctaTitle: (city: string) => `Нужна эта услуга в ${city} или поблизости?`,
-    ctaDesc: 'Проводим технические визиты без обязательств. Расскажите о своём проекте — пришлём смету.',
+    ctaTitle: (city: string) => `Нужна эта услуга ${getRuInCity(city)} или поблизости?`,
+    ctaDesc: 'Выезжаем на объект для оценки без обязательств. Расскажите о своём проекте — пришлём смету.',
     ctaQuote: 'Запросить смету',
     ctaService: 'Смотреть услугу:',
     landingIntro: 'Подробнее об услуге',

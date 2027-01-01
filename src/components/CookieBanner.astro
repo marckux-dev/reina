@@ -15,7 +15,7 @@ const cookiePolicyUrl = '/legal/politica-cookies/';
 >
   <p class="flex-1 text-base-content leading-relaxed">
     {t('cookie.text')}
-    <a href={cookiePolicyUrl} class="link link-primary ml-1">{t('cookie.moreInfo')}</a>
+    <a href={cookiePolicyUrl} class="link link-primary ml-1">{t('cookie.moreInfo')}{t('legal.inSpanish') ? ` ${t('legal.inSpanish')}` : ''}</a>
   </p>
   <div class="flex gap-2 shrink-0">
     <button id="cookie-reject" class="btn btn-outline btn-sm">{t('cookie.reject')}</button>

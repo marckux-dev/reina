@@ -1,4 +1,6 @@
 ---
+import { useTranslations, defaultLang, type Language } from '../i18n/ui';
+
 interface Crumb {
   name: string;
   href?: string;
@@ -7,8 +9,10 @@ interface Props {
   crumbs: Crumb[];
 }
 const { crumbs } = Astro.props;
+const lang = (Astro.currentLocale ?? defaultLang) as Language;
+const t = useTranslations(lang);
 ---
-<nav aria-label="Ruta de navegación" class="container mx-auto px-6 pt-4 pb-1">
+<nav aria-label={t('breadcrumb.aria')} class="container mx-auto px-6 pt-4 pb-1">
   <div class="breadcrumbs text-sm text-base-content/60">
     <ul>
       {crumbs.map((crumb, i) => (

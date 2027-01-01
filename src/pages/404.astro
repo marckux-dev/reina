@@ -2,7 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 ---
 
-<MainLayout title="Página no encontrada">
+<MainLayout title="Página no encontrada" noindex={true} monolingual={true}>
   <section class="min-h-[60vh] flex flex-col items-center justify-center text-center p-8">
     <h1 class="text-4xl font-bold text-primary">404</h1>
     <h2 class="text-2xl font-semibold text-gray-700">Página no encontrada</h2>

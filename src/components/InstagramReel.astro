@@ -1,9 +1,13 @@
 ---
+import { useTranslations, defaultLang, type Language } from '../i18n/ui';
+
 interface Props {
   url: string;
 }
 
 const { url } = Astro.props;
+const lang = (Astro.currentLocale ?? defaultLang) as Language;
+const t = useTranslations(lang);
 
 const cleanUrl = url.split('?')[0];
 const embedUrl = cleanUrl.endsWith('/') ? `${cleanUrl}embed/` : `${cleanUrl}/embed/`;
@@ -18,7 +22,7 @@ const embedUrl = cleanUrl.endsWith('/') ? `${cleanUrl}embed/` : `${cleanUrl}/emb
     scrolling="no"
     allowtransparency="true"
     loading="lazy"
-    title="Instagram Reel de Reina Multiservicios"
+    title={t('video.title')}
     class="rounded-xl shadow-lg max-w-full"
   />
 </div>

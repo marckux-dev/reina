@@ -4,13 +4,15 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import { company } from '../../data/company';
 import WhatsappIcon from '../../icons/WhatsappIcon.svg';
 import PhoneIcon from '../../icons/PhoneIcon.svg';
+import { useTranslations, type Language } from '../../i18n/ui';
 
 export const getStaticPaths = (() => [
   { params: { lang: 'en' } },
   { params: { lang: 'ru' } },
 ]) satisfies GetStaticPaths;
 
-const { lang } = Astro.params;
+const { lang } = Astro.params as { lang: 'en' | 'ru' };
+const ui = useTranslations(lang as Language);
 
 const t = {
   en: {
@@ -33,7 +35,7 @@ const t = {
     waText: 'Hello,%20I%20would%20like%20information%20about%20your%20services',
   },
   ru: {
-    metaTitle: 'Контакт',
+    metaTitle: 'Контакты',
     metaDesc: 'Свяжитесь с Reina Multiservicios для запроса сметы на промышленную уборку, полировку полов или обработку поверхностей в Аликанте и Коста-Бланке.',
     h1: 'Свяжитесь с нами',
     callTitle: 'Позвоните нам!',
@@ -41,7 +43,7 @@ const t = {
     formTitle: 'Запросите информацию или смету без обязательств',
     name: 'Имя', namePlaceholder: 'Ваше имя',
     phone: 'Телефон', phonePlaceholder: 'напр. +7 900 000 00 00',
-    email: 'Эл. почта', emailPlaceholder: 'вы@email.com',
+    email: 'Эл. почта', emailPlaceholder: 'name@email.com',
     message: 'Сообщение', messagePlaceholder: 'Расскажите, что вам нужно или какая услуга вас интересует',
     privacy: 'Я прочитал(а) и принимаю',
     privacyLink: 'политику защиты данных',
@@ -67,7 +69,7 @@ const phoneNumber = company.phoneList[0].phoneNumber;
       <h2 class="text-3xl font-bold mb-4">{t.callTitle}</h2>
       <p class="mb-4">{t.callDesc}</p>
       <a href={phoneLink} class="btn btn-primary gap-2 text-lg">
-        <img src={PhoneIcon.src} alt="Phone" class="w-5 h-5" />
+        <img src={PhoneIcon.src} alt={ui('phone.alt')} class="w-5 h-5" />
         {phoneNumber}
       </a>
     </div>
@@ -80,12 +82,12 @@ const phoneNumber = company.phoneList[0].phoneNumber;
         data-netlify="true"
         netlify-honeypot="bot-field"
         data-netlify-recaptcha="true"
-        action="/gracias"
+        action={`/${lang}/gracias/`}
         onsubmit="return markSubmitted()"
         class="bg-base-200 p-8 rounded-2xl shadow-md space-y-5"
       >
         <input type="hidden" name="form-name" value="contacto" />
-        <p hidden><label>Honey: <input name="bot-field" /></label></p>
+        <p hidden><label>{ui('form.honeypot')} <input name="bot-field" /></label></p>
 
         <div class="form-control">
           <label class="label" for="nombre"><span class="label-text">{t.name}</span></label>
@@ -108,7 +110,7 @@ const phoneNumber = company.phoneList[0].phoneNumber;
             <input type="checkbox" name="acepto" required class="checkbox checkbox-primary mt-1" />
             <span class="label-text text-sm">
               {t.privacy}
-              <a href="/legal/politica-privacidad/" class="link link-primary" target="_blank">{t.privacyLink}</a>.
+              <a href="/legal/politica-privacidad/" class="link link-primary" target="_blank">{t.privacyLink} {ui('legal.inSpanish')}</a>.
             </span>
           </label>
         </div>

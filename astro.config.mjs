@@ -9,8 +9,11 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
+import untranslatedRedirects from './src/integrations/untranslated-redirects.mjs';
 
 const isDev = process.env.NODE_ENV !== 'production';
+const defaultLocale = 'es';
+const locales = ['es', 'en', 'ru'];
 
 // https://astro.build/config
 export default defineConfig({
@@ -21,8 +24,8 @@ export default defineConfig({
   site: 'https://reinamultiservicios.es',
 
   i18n: {
-    defaultLocale: 'es',
-    locales: ['es', 'en', 'ru'],
+    defaultLocale,
+    locales,
     routing: {
       prefixDefaultLocale: false,
     },
@@ -33,9 +36,10 @@ export default defineConfig({
     markdoc(),
     sitemap({
       entryLimit: 50000,
-      filter: p => !p.includes('/legal/') && !p.includes('/gracias'),
+      filter: p => !p.includes('/legal/') && !p.includes('/gracias') && !/\/404\/?$/.test(p),
     }),
     react(),
+    untranslatedRedirects({ defaultLocale, locales }),
     ...(isDev ? [keystatic()] : []),
   ],
 });

@@ -4,7 +4,7 @@ import LogoSinFondo from '../icons/LogoSinFondo.svg';
 import InstagramIcon from '../icons/InstagramIcon.svg';
 import LangSelector from './LangSelector.astro';
 import { getCollection } from 'astro:content';
-import { defaultLang, type Language } from '../i18n/ui';
+import { defaultLang, useTranslations, type Language } from '../i18n/ui';
 
 interface Props {
   siteMap: SiteMap
@@ -13,6 +13,7 @@ interface Props {
 const { siteMap } = Astro.props
 const currentPath = Astro.url.pathname.replace(/\/$/, '')
 const lang = (Astro.currentLocale ?? defaultLang) as Language;
+const t = useTranslations(lang);
 
 const collectionName = lang === 'ru' ? 'services-ru' : lang === 'en' ? 'services-en' : 'services';
 const urlPrefix = lang === defaultLang ? '' : `/${lang}`;
@@ -39,7 +40,7 @@ if (siteMap.services) {
 
       <!-- Left: logo -->
       <div class="navbar-start">
-        <a href="/">
+        <a href={urlPrefix ? `${urlPrefix}/` : '/'}>
           <LogoSinFondo class="w-24 h-auto md:w-36 xl:w-48" style="width:6rem;height:auto;" />
         </a>
       </div>
@@ -103,7 +104,7 @@ if (siteMap.services) {
           href='https://www.instagram.com/reinamultiservicios/'
           target='_blank'
           rel='noopener noreferrer'
-          aria-label='Instagram de Reina Multiservicios'
+          aria-label={t('aria.instagram')}
           class='btn btn-ghost btn-circle text-base-content hover:text-primary'
         >
           <InstagramIcon class='w-6 h-6' />
@@ -113,7 +114,7 @@ if (siteMap.services) {
       <!-- Right: mobile lang selector + hamburger -->
       <div class='navbar-end lg:hidden flex items-center gap-1'>
         <LangSelector />
-        <label for='nav-drawer' class='btn btn-ghost' aria-label="Cerrar menú desplegable">
+        <label for='nav-drawer' class='btn btn-ghost' aria-label={t('aria.openMenu')}>
           <svg xmlns='http://www.w3.org/2000/svg' class='h-6 w-6' fill='none' viewBox='0 0 24 24' stroke='currentColor'>
             <path stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 6h16M4 12h8m-8 6h16' />
           </svg>
@@ -124,7 +125,7 @@ if (siteMap.services) {
 
   <!-- Drawer side (mobile fullscreen modal) -->
   <div class="drawer-side bg-black/50 backdrop-blur-sm">
-    <label for="nav-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
+    <label for="nav-drawer" aria-label={t('aria.closeMenu')} class="drawer-overlay"></label>
     <ul class="menu p-6 w-80 min-h-full bg-base-100 text-base-content">
       {Object.values(siteMap)
         .filter(page => page.label)
@@ -164,7 +165,7 @@ if (siteMap.services) {
           target='_blank'
           rel='noopener noreferrer'
           class='text-xl font-semibold text-primary flex items-center gap-2'
-          aria-label='Instagram de Reina Multiservicios'
+          aria-label={t('aria.instagram')}
         >
           <InstagramIcon class='w-5 h-5' /> Instagram
         </a>

@@ -7,8 +7,14 @@ const currentPath = Astro.url.pathname;
 function getLocalizedPath(targetLang: Language): string {
   const withoutLocale = currentPath.replace(/^\/(en|ru)\//, '/');
   // Paths with no i18n equivalent: keep ES version or redirect to target lang home
-  if (withoutLocale.startsWith('/legal') || withoutLocale.startsWith('/gracias')) {
+  if (withoutLocale.startsWith('/legal')) {
     return targetLang === defaultLang ? withoutLocale : `/${targetLang}/`;
+  }
+  if (withoutLocale.startsWith('/404')) {
+    return targetLang === defaultLang ? '/' : `/${targetLang}/`;
+  }
+  if (withoutLocale.startsWith('/gracias')) {
+    return targetLang === defaultLang ? '/' : `/${targetLang}/`;
   }
   if (targetLang === defaultLang) return withoutLocale;
   return `/${targetLang}${withoutLocale}`;

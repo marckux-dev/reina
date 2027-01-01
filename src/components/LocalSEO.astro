@@ -1,5 +1,9 @@
 ---
 import { company } from '../data/company';
+import { useTranslations, defaultLang, type Language } from '../i18n/ui';
+
+const lang = (Astro.currentLocale ?? defaultLang) as Language;
+const t = useTranslations(lang);
 ---
 
 <script
@@ -10,7 +14,7 @@ import { company } from '../data/company';
     "@id": "https://reinamultiservicios.es/#localbusiness",
     "name": company.name,
     "foundingDate": "2017",
-    "disambiguatingDescription": "Reina Multiservicios Costablanca S.L. se constituyó en 2017 y continúa una actividad de pulido de suelos, cristalizado y limpieza que su equipo desarrolla en la Costa Blanca desde hace más de 30 años.",
+    "disambiguatingDescription": t('seo.disambiguating'),
     "legalName": `${company.name} S.L.`,
     "url": "https://reinamultiservicios.es/",
     "telephone": company.phoneList[0].phoneLink.replace('tel:', ''),
@@ -31,7 +35,7 @@ import { company } from '../data/company';
     "areaServed": [
       {
         "@type": "Country",
-        "name": "España"
+        "name": t('seo.country')
       },
       {
         "@type": "AdministrativeArea",

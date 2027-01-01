@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { useTranslations, defaultLang, type Language } from '../i18n/ui';
 import 'photoswipe/style.css';
 
 interface Props {
@@ -9,6 +10,8 @@ interface Props {
 }
 
 const { images, serviceTitle = 'servicio' } = Astro.props;
+const lang = (Astro.currentLocale ?? defaultLang) as Language;
+const t = useTranslations(lang);
 
 const imagesMap = import.meta.glob<ImageMetadata>('../assets/images/**/*.{png,jpg,jpeg,webp,avif}', { eager: true, import: 'default' });
 
@@ -30,7 +33,7 @@ const resolvedImages = (await Promise.all(
       quality: 75,
       width: Math.min(asset.width, 1600),
     });
-    return { asset, full, alt: imageObj.alt || `Galería de ${serviceTitle}` };
+    return { asset, full, alt: imageObj.alt || `${t('gallery.altPrefix')} ${serviceTitle}` };
   })
 )).filter(Boolean);
 ---

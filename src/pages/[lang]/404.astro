@@ -1,0 +1,38 @@
+---
+import type { GetStaticPaths } from 'astro';
+import MainLayout from '../../layouts/MainLayout.astro';
+
+export const getStaticPaths = (() => [
+  { params: { lang: 'en' } },
+  { params: { lang: 'ru' } },
+]) satisfies GetStaticPaths;
+
+const { lang } = Astro.params as { lang: 'en' | 'ru' };
+
+const t = {
+  en: {
+    title: 'Page not found',
+    p: 'Sorry, the page you are looking for does not exist or has been moved.',
+    homeBtn: 'Back to home',
+  },
+  ru: {
+    title: 'Страница не найдена',
+    p: 'К сожалению, запрашиваемая страница не существует или была перемещена.',
+    homeBtn: 'На главную',
+  },
+}[lang];
+---
+
+<MainLayout title={t.title} noindex={true} monolingual={true}>
+  <section class="min-h-[60vh] flex flex-col items-center justify-center text-center p-8">
+    <h1 class="text-4xl font-bold text-primary">404</h1>
+    <h2 class="text-2xl font-semibold text-gray-700">{t.title}</h2>
+    <p class="text-gray-500 max-w-md">
+      {t.p}
+    </p>
+
+    <a href={`/${lang}/`} class="btn btn-primary mt-4">
+      {t.homeBtn}
+    </a>
+  </section>
+</MainLayout>
