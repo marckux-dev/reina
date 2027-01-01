@@ -25,14 +25,14 @@ const services = (await getCollection('services'))
       <Card
         image={ service.data.headerImage }
         title={ service.data.navItem }
-        href={ `/servicios/${ service.slug }` }
+        href={ `/servicios/${ service.slug }/` }
       />
       ))
       }
     </div>
 
     <div class="flex justify-center my-8">
-      <ContactButton link="/contacto" text="Pide presupuesto" />
+      <ContactButton link="/contacto/" text="Pide presupuesto" />
     </div>
   </main>
 </MainLayout>

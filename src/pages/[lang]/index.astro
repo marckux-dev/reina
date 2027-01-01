@@ -96,16 +96,16 @@ const services = (await getCollection(collectionName))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
 
-<MainLayout title={t.metaTitle} description={t.metaDesc}>
+<MainLayout keepBrand title={t.metaTitle} description={t.metaDesc}>
 
   <header class="relative h-[90vh] overflow-hidden">
     <HeroSlider
       images={[
-        "paneles-solares-limpieza-industrial.webp",
-        "tratamiento-suelo-exterior-alicante.webp",
-        "suelo-marmol-pulido-recibidor-lujo.webp",
-        "suelo-hormigon-pulido-garaje-alicante.webp",
-        "limpieza-cristales-edificio-altura.webp",
+        { src: "paneles-solares-limpieza-industrial.webp", alt: lang === 'ru' ? 'Чистые солнечные панели под открытым небом' : 'Clean solar panels outdoors' },
+        { src: "tratamiento-suelo-exterior-alicante.webp", alt: lang === 'ru' ? 'Садовая каменная дорожка с блестящей поверхностью' : 'Outdoor stone path with a glossy finish beside a garden' },
+        { src: "suelo-marmol-pulido-recibidor-lujo.webp", alt: lang === 'ru' ? 'Полированный блестящий мраморный пол в холле' : 'Polished, shiny marble floor in an entrance hall' },
+        { src: "suelo-hormigon-pulido-garaje-alicante.webp", alt: lang === 'ru' ? 'Полированный бетонный пол в гараже' : 'Polished concrete floor in a car park' },
+        { src: "limpieza-cristales-edificio-altura.webp", alt: lang === 'ru' ? 'Стеклянный фасад здания, вид снизу' : 'Glass façade of a building seen from below' },
       ]}
       interval={6000}
     />
@@ -125,7 +125,7 @@ const services = (await getCollection(collectionName))
       <h2 class="text-3xl font-bold text-center mt-4 mb-4">{t.welcome}</h2>
       <h3 class="text-2xl font-bold italic text-primary text-center mb-6">{t.tagline}</h3>
       <div class="flex justify-center my-8">
-        <ContactButton link={`/${lang}/contacto`} text={t.cta} />
+        <ContactButton link={`/${lang}/contacto/`} text={t.cta} />
       </div>
       <p class="mb-4"><strong>{t.p1}</strong></p>
       <p class="mb-4">{t.p2}</p>
@@ -140,12 +140,12 @@ const services = (await getCollection(collectionName))
           <Card
             image={service.data.headerImage}
             title={service.data.navItem}
-            href={`/${lang}/servicios/${service.slug}`}
+            href={`/${lang}/servicios/${service.slug}/`}
           />
         ))}
       </div>
       <div class="flex justify-center my-8">
-        <ContactButton link={`/${lang}/contacto`} text={t.quote} />
+        <ContactButton link={`/${lang}/contacto/`} text={t.quote} />
       </div>
     </section>
 

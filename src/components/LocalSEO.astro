@@ -1,23 +1,18 @@
 ---
 import { company } from '../data/company';
-import { defaultLang, type Language } from '../i18n/ui';
-
-const lang = (Astro.currentLocale ?? defaultLang) as Language;
-const inLanguage = lang === 'en' ? 'en' : lang === 'ru' ? 'ru' : 'es';
 ---
 
 <script
   type="application/ld+json"
   set:html={ JSON.stringify({
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "CleaningService"],
+    "@type": "HomeAndConstructionBusiness",
     "@id": "https://reinamultiservicios.es/#localbusiness",
     "name": company.name,
-    "inLanguage": inLanguage,
     "foundingDate": "2017",
     "disambiguatingDescription": "Reina Multiservicios Costablanca S.L. se constituyó en 2017 y continúa una actividad de pulido de suelos, cristalizado y limpieza que su equipo desarrolla en la Costa Blanca desde hace más de 30 años.",
     "legalName": `${company.name} S.L.`,
-    "url": "https://reinamultiservicios.es",
+    "url": "https://reinamultiservicios.es/",
     "telephone": company.phoneList[0].phoneLink.replace('tel:', ''),
     "email": company.mails[0],
     "address": {

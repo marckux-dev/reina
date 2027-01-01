@@ -10,7 +10,7 @@ export const getStaticPaths = (() => [
   { params: { lang: 'ru' } },
 ]) satisfies GetStaticPaths;
 
-const { lang } = Astro.params;
+const { lang } = Astro.params as { lang: 'en' | 'ru' };
 
 const t = {
   en: {
@@ -29,6 +29,8 @@ const t = {
   },
 }[lang];
 
+const siteUrl = 'https://reinamultiservicios.es';
+
 const collectionName = lang === 'ru' ? 'trabajos-ru' : 'trabajos-en';
 const trabajos = (await getCollection(collectionName))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -40,6 +42,19 @@ const imagesMap = import.meta.glob<ImageMetadata>('../../../assets/images/**/*.{
 ---
 
 <MainLayout title={t.metaTitle} description={t.metaDesc}>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": t.h1,
+    "url": `${siteUrl}/${lang}/trabajos/`,
+    "itemListElement": trabajos.map((trabajo, i) => ({
+      "@type": "ListItem",
+      "position": i + 1,
+      "name": trabajo.data.h1,
+      "url": `${siteUrl}/${lang}/trabajos/${trabajo.slug}/`,
+    })),
+  })} />
+
   <main>
     <header class="bg-base-200 py-16 px-6 text-center">
       <h1 class="text-4xl md:text-5xl font-bold mb-4">{t.h1}</h1>

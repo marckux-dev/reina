@@ -21,7 +21,7 @@ const services = (await getCollection(collectionName))
 
       <nav>
         <h6 class="footer-title">
-          <a href={`${urlPrefix}/servicios`}>{t('footer.services')}</a>
+          <a href={`${urlPrefix}/servicios/`}>{t('footer.services')}</a>
         </h6>
         <div class="flex flex-col">
           {services.map(service => (
@@ -33,16 +33,16 @@ const services = (await getCollection(collectionName))
       </nav>
 
       <nav>
-        <h6 class="footer-title"><a href="/legal">{t('footer.legal')}</a></h6>
+        <h6 class="footer-title"><a href="/legal/">{t('footer.legal')}</a></h6>
         <div class="flex flex-col">
-          <a href="/legal/politica-privacidad" class="link link-hover">{t('footer.privacy')}</a>
-          <a href="/legal/politica-cookies" class="link link-hover">{t('footer.cookies')}</a>
-          <a href="/legal/aviso-legal" class="link link-hover">{t('footer.legalNotice')}</a>
+          <a href="/legal/politica-privacidad/" class="link link-hover">{t('footer.privacy')}</a>
+          <a href="/legal/politica-cookies/" class="link link-hover">{t('footer.cookies')}</a>
+          <a href="/legal/aviso-legal/" class="link link-hover">{t('footer.legalNotice')}</a>
         </div>
       </nav>
 
       <nav>
-        <h6 class="footer-title"><a href={`${urlPrefix}/contacto`}>{t('footer.contact')}</a></h6>
+        <h6 class="footer-title"><a href={`${urlPrefix}/contacto/`}>{t('footer.contact')}</a></h6>
         <p>{t('footer.address')}</p>
         <address>
           <p>{company.address}</p>

@@ -14,8 +14,9 @@ const copy = {
     intro: 'Conoce las opiniones de quienes han confiado en Reina Multiservicios Costablanca.',
     source: 'Reseña en Google',
     ratingOfFive: 'de 5 estrellas',
-    review: 'Ver reseña',
-    all: 'Abrir ficha en Google Maps',
+    notice: 'Garantizamos que estas reseñas son de consumidores reales.',
+    noticeLink: 'Más información',
+    all: 'Ver todas las reseñas en Google Maps',
   },
   en: {
     eyebrow: 'Customer feedback',
@@ -24,8 +25,9 @@ const copy = {
     intro: 'Read feedback from people who have chosen Reina Multiservicios Costablanca.',
     source: 'Review on Google',
     ratingOfFive: 'out of 5 stars',
-    review: 'View review',
-    all: 'Open Google Maps listing',
+    notice: 'We guarantee that these reviews come from real customers.',
+    noticeLink: 'More information (in Spanish)',
+    all: 'See all reviews on Google Maps',
   },
   ru: {
     eyebrow: 'Отзывы клиентов',
@@ -34,8 +36,9 @@ const copy = {
     intro: 'Узнайте, что говорят клиенты Reina Multiservicios Costablanca.',
     source: 'Отзыв в Google',
     ratingOfFive: 'из 5 звёзд',
-    review: 'Посмотреть отзыв',
-    all: 'Открыть профиль в Google Картах',
+    notice: 'Мы гарантируем, что эти отзывы оставлены реальными клиентами.',
+    noticeLink: 'Подробнее (на испанском)',
+    all: 'Все отзывы в Google Картах',
   },
 }[lang];
 ---
@@ -65,21 +68,19 @@ const copy = {
             </span>
             <blockquote class="text-lg leading-relaxed mt-3">“{testimonial.quote}”</blockquote>
           </div>
-          <figcaption class="flex flex-wrap items-center justify-between gap-3 border-t border-base-content/10 pt-4 text-sm">
+          <figcaption class="border-t border-base-content/10 pt-4 text-sm">
             <span><strong>{testimonial.author}</strong><span class="text-base-content/60"> · {copy.source}</span></span>
-            {testimonial.reviewUrl && (
-              <a
-                href={testimonial.reviewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-semibold text-primary underline underline-offset-4 hover:no-underline"
-                aria-label={`${copy.review}: ${testimonial.author}`}
-              >{copy.review}</a>
-            )}
           </figcaption>
         </figure>
       ))}
     </div>
+  )}
+
+  {testimonials.length > 0 && (
+    <p class="text-center text-sm text-base-content/70 mb-6">
+      {copy.notice}
+      <a href="/legal/aviso-legal/#resenas" class="link">{copy.noticeLink}</a>
+    </p>
   )}
 
   <div class="text-center">

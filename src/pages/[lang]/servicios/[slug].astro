@@ -22,7 +22,7 @@ export const getStaticPaths = (async () => {
   ];
 }) satisfies GetStaticPaths;
 
-const { lang } = Astro.params;
+const { lang } = Astro.params as { lang: 'en' | 'ru' };
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const data = entry.data;
@@ -31,6 +31,9 @@ const crumbs = {
   en: { home: 'Home', services: 'Services' },
   ru: { home: 'Главная', services: 'Услуги' },
 }[lang];
+
+const siteUrl = 'https://reinamultiservicios.es';
+const pageUrl = `${siteUrl}/${lang}/servicios/${entry.slug}/`;
 
 const imagesMap = import.meta.glob<ImageMetadata>('../../../assets/images/*.{png,jpg,jpeg,webp,avif}', { eager: true, import: 'default' });
 const headerImageSrc = typeof data.headerImage === 'string' ? data.headerImage : data.headerImage?.src;
@@ -51,6 +54,40 @@ function resolveCover(src: string): ImageMetadata | undefined {
 <MainLayout title={data.title} description={data.description} ogImage={headerImageMeta?.src}>
   <main>
     <HeroService title={data.h1} subtitle={data.subtitle} image={data.headerImage} />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        "name": data.h1,
+        "description": data.subtitle,
+        "url": pageUrl,
+        "provider": { "@type": "LocalBusiness", "@id": `${siteUrl}/#localbusiness` },
+        "areaServed": { "@type": "AdministrativeArea", "name": "Alicante" },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": data.h1,
+          "itemListElement": data.features.map(feature => ({
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": feature },
+          })),
+        },
+      })}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": crumbs.home, "item": `${siteUrl}/${lang}/` },
+          { "@type": "ListItem", "position": 2, "name": crumbs.services, "item": `${siteUrl}/${lang}/servicios/` },
+          { "@type": "ListItem", "position": 3, "name": data.h1, "item": pageUrl },
+        ],
+      })}
+    />
 
     <Breadcrumb crumbs={[
       { name: crumbs.home, href: `/${lang}/` },

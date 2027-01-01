@@ -40,6 +40,27 @@ import { company } from '../../data/company';
         pudieran derivarse del acceso o uso de la misma.
       </p>
 
+      <h2 id="resenas" class="text-xl font-semibold mt-6">Reseñas de clientes</h2>
+      <p>
+        { company.name } garantiza que las reseñas publicadas en este sitio web
+        han sido efectuadas por consumidores reales que han contratado sus
+        servicios.
+      </p>
+      <p>
+        Las reseñas proceden de la ficha de la empresa en Google, donde las
+        publicaron sus autores. Aquí se muestra una selección, en su idioma
+        original y con las iniciales del autor. En la ficha de Google, enlazada
+        junto a las reseñas, pueden consultarse todas las reseñas y la valoración media. Los derechos sobre
+        cada texto corresponden a su autor.
+      </p>
+      <p>
+        El autor de una reseña puede pedir en cualquier momento que se retire de
+        este sitio web escribiendo a
+        <a href={ 'mailto:' + company.mails[0] } class="link link-primary">{ company.mails[0] }</a>.
+        Los datos personales se tratan según la
+        <a href="/legal/politica-privacidad/#resenas" class="link link-primary">política de privacidad</a>.
+      </p>
+
       <p>
         Este aviso legal se rige por la legislación española. Para la resolución
         de cualquier controversia que pudiera derivarse del acceso o uso de este

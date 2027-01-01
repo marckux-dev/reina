@@ -14,8 +14,10 @@ interface Props {
   ogImage?: string;
   /** Página que solo existe en español (sin mirror /en/ ni /ru/): omite los hreflang alternates. */
   monolingual?: boolean;
+  /** Mantiene la marca en el título aunque pase de 60 caracteres. */
+  keepBrand?: boolean;
 }
-const { title, description, noindex = false, ogImage, monolingual = false } = Astro.props;
+const { title, description, noindex = false, ogImage, monolingual = false, keepBrand = false } = Astro.props;
 
 const currentLang = (Astro.currentLocale ?? defaultLang) as Language;
 const localizedSiteMap = getLocalizedSiteMap(currentLang);
@@ -23,7 +25,10 @@ const t = useTranslations(currentLang);
 
 const siteUrl = 'https://reinamultiservicios.es';
 const canonicalUrl = `${siteUrl}${Astro.url.pathname}`;
-const fullTitle = title.includes('| Reina Multiservicios') ? title : `${title} | Reina Multiservicios`;
+// Google corta los títulos largos (unos 60 caracteres): la marca solo se añade si cabe. `keepBrand` la pone siempre (portada).
+const brandSuffix = ' | Reina Multiservicios';
+const bareTitle = title.endsWith(brandSuffix) ? title.slice(0, -brandSuffix.length) : title;
+const fullTitle = keepBrand || bareTitle.length + brandSuffix.length <= 60 ? `${bareTitle}${brandSuffix}` : bareTitle;
 
 const basePath = Astro.url.pathname.replace(/^\/(en|ru)(?=\/|$)/, '') || '/';
 

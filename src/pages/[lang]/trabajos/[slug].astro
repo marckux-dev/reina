@@ -57,6 +57,9 @@ function resolveImg(src: string): ImageMetadata | undefined {
   const normalized = src.startsWith('/') ? src.slice(1) : src;
   return allImages[`../../../assets/images/${normalized}`];
 }
+const siteUrl = 'https://reinamultiservicios.es';
+const pageUrl = `${siteUrl}/${lang}/trabajos/${entry.slug}/`;
+
 const coverImageMeta = resolveImg(data.coverImage.src);
 const ogImageOptimized = coverImageMeta
   ? await getImage({ src: coverImageMeta, format: 'webp', quality: 75, width: 1200 })
@@ -80,6 +83,72 @@ const galleryMeta = (data.gallery ?? []).map(img => ({
       { name: t.works, href: `/${lang}/trabajos/` },
       { name: data.h1 },
     ]} />
+
+    <!-- JSON-LD: Service con GeoCoordinates -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": data.h1,
+        "description": data.description,
+        "provider": {
+          "@type": "LocalBusiness",
+          "@id": `${siteUrl}/#localbusiness`,
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": data.city,
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Alicante",
+          },
+        },
+        ...(data.lat && data.lng ? {
+          "serviceDeliveryLocation": {
+            "@type": "Place",
+            "name": data.location ?? data.city,
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": data.lat,
+              "longitude": data.lng,
+            },
+          },
+        } : {}),
+        "url": pageUrl,
+      })}
+    />
+
+    <!-- JSON-LD: VideoObject (solo si hay Reel) -->
+    {data.videoUrl && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          "name": data.h1,
+          "description": data.description,
+          "thumbnailUrl": ogImageOptimized ? `${siteUrl}${ogImageOptimized.src}` : `${siteUrl}/og-image.webp`,
+          "uploadDate": data.date.toISOString().split('T')[0],
+          "embedUrl": `${data.videoUrl}embed/`,
+          "url": data.videoUrl,
+        })}
+      />
+    )}
+
+    <!-- JSON-LD: BreadcrumbList -->
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": t.home, "item": `${siteUrl}/${lang}/` },
+          { "@type": "ListItem", "position": 2, "name": t.works, "item": `${siteUrl}/${lang}/trabajos/` },
+          { "@type": "ListItem", "position": 3, "name": data.h1, "item": pageUrl },
+        ],
+      })}
+    />
 
     <section class="service-content trabajo-content"><Content /></section>
 

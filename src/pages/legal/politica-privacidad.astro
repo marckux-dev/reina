@@ -27,12 +27,27 @@ import { company } from '../../data/company';
         </p>
 
         <h2 class="text-xl font-semibold mt-6">Legitimación</h2>
-        <p>La base legal para el tratamiento es el consentimiento del usuario al enviar el formulario.</p>
+        <p>La base legal para el tratamiento de los datos del formulario es el consentimiento del usuario al enviar el formulario.</p>
 
         <h2 class="text-xl font-semibold mt-6">Datos tratados</h2>
         <p>
           Se podrán tratar los siguientes datos: dirección de correo electrónico, número de teléfono y cualquier información
           personal o empresarial que el usuario incluya en el campo de texto libre.
+        </p>
+
+        <h2 id="resenas" class="text-xl font-semibold mt-6">Reseñas de clientes</h2>
+        <p>
+          Este sitio web reproduce algunas reseñas publicadas por sus autores en la ficha de la empresa en Google, que es el
+          origen de los datos. Se tratan las iniciales del autor, el texto de la reseña y su puntuación,
+          con la única finalidad de mostrar la opinión de los clientes sobre los servicios de la empresa.
+        </p>
+        <p>
+          La base legal es el interés legítimo de la empresa en dar a conocer esas opiniones (artículo 6.1.f del RGPD). Los
+          datos se conservan mientras la reseña esté publicada en este sitio web. El autor puede oponerse y pedir que se retire
+          en cualquier momento escribiendo a
+          <a href={ 'mailto:' + company.mails[0] } class="link link-primary">{ company.mails[0] }</a>. También puede presentar
+          una reclamación ante la Agencia Española de Protección de Datos
+          (<a href="https://www.aepd.es/" target="_blank" rel="noopener noreferrer" class="link link-primary">www.aepd.es</a>).
         </p>
 
         <h2 class="text-xl font-semibold mt-6">Conservación de los datos</h2>

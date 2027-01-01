@@ -52,6 +52,7 @@ const localServices = [
 ---
 
 <MainLayout 
+  keepBrand
   title="Limpieza Industrial y Tratamiento de Suelos en Alicante"
   description="Empresa de limpieza industrial, pulidos y tratamientos de superficies en Alicante y Costa Blanca. Más de 30 años de experiencia. Presupuesto gratuito."
 >
@@ -59,11 +60,11 @@ const localServices = [
   <header class="relative h-[90vh] overflow-hidden">
     <HeroSlider
       images={[
-        "paneles-solares-limpieza-industrial.webp",
-        "tratamiento-suelo-exterior-alicante.webp",
-        "suelo-marmol-pulido-recibidor-lujo.webp",
-        "suelo-hormigon-pulido-garaje-alicante.webp",
-        "limpieza-cristales-edificio-altura.webp",
+        { src: "paneles-solares-limpieza-industrial.webp", alt: "Paneles solares limpios al aire libre" },
+        { src: "tratamiento-suelo-exterior-alicante.webp", alt: "Camino exterior de piedra con acabado brillante junto a un jardín" },
+        { src: "suelo-marmol-pulido-recibidor-lujo.webp", alt: "Suelo de mármol pulido y brillante en un recibidor" },
+        { src: "suelo-hormigon-pulido-garaje-alicante.webp", alt: "Suelo de hormigón pulido en un garaje" },
+        { src: "limpieza-cristales-edificio-altura.webp", alt: "Fachada acristalada de un edificio vista desde abajo" },
       ]}
       interval={6000}
     />
@@ -102,7 +103,7 @@ const localServices = [
       </h3>
 
       <div class="flex justify-center my-8">
-        <ContactButton link="/contacto" text="Contacta con Nosotros" />
+        <ContactButton link="/contacto/" text="Contacta con Nosotros" />
       </div>
 
       <p class="mb-4">
@@ -151,14 +152,14 @@ const localServices = [
         <Card
           image={ typeof service.data.headerImage === 'string' ? service.data.headerImage : service.data.headerImage.src }
           title={ service.data.navItem }
-          href={ `/servicios/${ service.slug }` }
+          href={ `/servicios/${ service.slug }/` }
         />
         ))
         }
       </div>
 
       <div class="flex justify-center my-8">
-        <ContactButton link="/contacto" text="Pide presupuesto" />
+        <ContactButton link="/contacto/" text="Pide presupuesto" />
       </div>
 
 
