@@ -1,4 +1,6 @@
-interface FaqItem {
+import type { Language } from '../i18n/locales';
+
+export interface FaqItem {
   question: string;
   answer: string;
 }
@@ -50,3 +52,60 @@ export const homeFaqsRu: FaqItem[] = [
   { question: "Работаете ли вы в нерабочее время для предотвращения помех?", answer: "Да. Мы предлагаем работу в вечернее время, по выходным и в согласованное нестандартное время." },
   { question: "Предоставляете ли вы гарантию на выполненные работы?", answer: "Да. Все наши работы сопровождаются гарантией качества, покрывающей дефекты работ или покрытия." },
 ];
+
+export const homeFaqsNl: FaqItem[] = [
+  { question: "Werkt u zowel voor bedrijven als voor particulieren?", answer: "Ja. Wij verlenen diensten aan industriële bedrijven, hotels, ondernemingen, winkels, appartementencomplexen en VvE's, kantoren en particulieren die een professionele behandeling in hun woning nodig hebben." },
+  { question: "Welke producten en machines gebruikt u bij uw behandelingen?", answer: "Wij werken met moderne professionele machines en specifieke producten voor elk type oppervlak, voor optimale, duurzame en hoogwaardige resultaten." },
+  { question: "Zijn de producten veilig en milieuvriendelijk?", answer: "Ja. Wij gebruiken gecertificeerde producten zonder in te leveren op kwaliteit of veiligheid voor mens en omgeving." },
+  { question: "Kunt u werken in panden die in gebruik blijven?", answer: "Ja. Wij stemmen de planning met u af om overlast tot een minimum te beperken, door in zones of op aangepaste tijden te werken." },
+  { question: "Heeft u ervaring met het reinigen van bedrijfshallen, fabrieken en magazijnen?", answer: "Wij hebben ruime ervaring in industriële omgevingen en passen specifieke protocollen toe per type installatie." },
+  { question: "Hoe vraag ik een offerte aan?", answer: "U kunt contact opnemen per telefoon, via het webformulier of per e-mail. Wij vragen enkele gegevens en plannen zo nodig een inspectie op locatie om uw situatie te beoordelen." },
+  { question: "Zijn offertes gratis en vrijblijvend?", answer: "Ja. Al onze offertes en inspecties op locatie zijn volledig gratis en vrijblijvend." },
+  { question: "Werkt u met prijzen per vierkante meter of per type dienst?", answer: "Dat hangt af van de dienst. Sommige werkzaamheden worden per vierkante meter berekend, andere op basis van complexiteit, benodigde machines of werktijd." },
+  { question: "Biedt u contracten voor periodiek onderhoud?", answer: "Ja. Wij stellen onderhoudsplannen op die aansluiten op de wensen van elk bedrijf en elke klant." },
+  { question: "Heeft u mogelijkheden voor spoed- of snelle inzet?", answer: "Wij bieden spoeddiensten op basis van beschikbaarheid. Bij uw aanvraag bevestigen wij direct de mogelijke planning." },
+  { question: "Moet de ruimte vooraf worden ontruimd?", answer: "Nee, wij passen ons aan elke situatie en het benodigde proces aan. We kunnen in zones werken zodat de activiteiten niet stil hoeven te liggen." },
+  { question: "Werkt u buiten kantooruren om overlast te voorkomen?", answer: "Ja. Wij voeren ook werkzaamheden uit in de avonduren, in het weekend en op afgesproken tijden." },
+  { question: "Geeft u garantie op het uitgevoerde werk?", answer: "Ja. Al onze werkzaamheden vallen onder een kwaliteitsgarantie die fouten in uitvoering of afwerking dekt." },
+];
+
+export const homeFaqsDe: FaqItem[] = [
+  { question: "Arbeiten Sie sowohl für Unternehmen als auch für Privatkunden?", answer: "Ja. Wir betreuen Industriebetriebe, Hotels, Unternehmen, Ladengeschäfte, Eigentümergemeinschaften, Büros sowie Privatkunden, die eine professionelle Behandlung in ihrem Zuhause benötigen." },
+  { question: "Welche Produkte und Maschinen setzen Sie bei Ihren Behandlungen ein?", answer: "Wir verwenden moderne Profimaschinen und speziell auf die jeweilige Oberfläche abgestimmte Produkte, um optimale, langlebige und hochwertige Ergebnisse zu gewährleisten." },
+  { question: "Sind die verwendeten Produkte sicher und umweltfreundlich?", answer: "Ja. Wir setzen zugelassene Produkte ein, ohne Kompromisse bei Qualität oder Umweltschutz einzugehen." },
+  { question: "Können Sie in laufenden Betrieben arbeiten?", answer: "Ja. Wir stimmen den Ablauf mit Ihnen ab, um Unterbrechungen zu minimieren, indem wir abschnittsweise oder zu geeigneten Zeiten arbeiten." },
+  { question: "Haben Sie Erfahrung in der Reinigung von Hallen, Fabriken und Lagern?", answer: "Wir verfügen über umfassende Erfahrung im industriellen Umfeld und arbeiten nach spezifischen Protokollen für jede Anlagenart." },
+  { question: "Wie fordere ich ein Angebot an?", answer: "Sie können uns telefonisch, über das Webformular oder per E-Mail kontaktieren. Wir klären einige Eckdaten und führen bei Bedarf eine Vor-Ort-Besichtigung durch." },
+  { question: "Sind Angebote kostenlos und unverbindlich?", answer: "Ja. Alle unsere Angebote und Vor-Ort-Besichtigungen sind vollständig kostenlos und unverbindlich." },
+  { question: "Berechnen Sie nach Quadratmetern oder nach Art der Leistung?", answer: "Das hängt von der Leistung ab. Einige Arbeiten werden pro Quadratmeter kalkuliert, andere nach Aufwand, erforderlicher Maschinentechnik oder Ausführungsdauer." },
+  { question: "Bieten Sie Verträge für regelmäßige Unterhaltspflege an?", answer: "Ja. Wir erstellen individuelle Pflege- und Wartungspläne, abgestimmt auf die Anforderungen jedes Unternehmens und Kunden." },
+  { question: "Bieten Sie Eil- oder Schnellservice an?", answer: "Wir bieten kurzfristige Einsätze je nach Verfügbarkeit. Die möglichen Termine bestätigen wir Ihnen bei Ihrer Anfrage." },
+  { question: "Muss der Bereich vor Beginn der Arbeiten geräumt werden?", answer: "Nein, wir richten uns nach den Anforderungen des jeweiligen Verfahrens und können in Teilbereichen arbeiten, um den Betrieb nicht zu unterbrechen." },
+  { question: "Arbeiten Sie auch außerhalb der Geschäftszeiten, um Störungen zu vermeiden?", answer: "Ja. Wir bieten Einsätze abends, am Wochenende sowie zu individuell vereinbarten Zeiten an." },
+  { question: "Gibt es eine Garantie auf die ausgeführten Arbeiten?", answer: "Ja. Alle unsere Arbeiten sind durch eine Qualitätsgarantie abgedeckt, die Anwendungs- und Ausführungsfehler umfasst." },
+];
+
+export const homeFaqsNo: FaqItem[] = [
+  { question: "Jobber dere for både bedrifter og privatkunder?", answer: "Ja. Vi leverer tjenester til industribedrifter, hoteller, næringslokaler, butikker, sameier og borettslag, kontorer og privatkunder som trenger profesjonell behandling hjemme." },
+  { question: "Hvilke produkter og maskiner bruker dere i behandlingene?", answer: "Vi bruker moderne proffmaskiner og spesialprodukter tilpasset hver enkelt overflate, for optimale, slitesterke og varige resultater." },
+  { question: "Er produktene dere bruker trygge og miljøvennlige?", answer: "Ja. Vi bruker godkjente produkter uten å gå på kompromiss med kvalitet eller sikkerhet for miljøet." },
+  { question: "Kan dere jobbe i lokaler som er i daglig drift?", answer: "Ja. Vi tilpasser arbeidet i dialog med deg for å redusere forstyrrelser, enten sonevis eller på tider der driften kan fortsette." },
+  { question: "Har dere erfaring med rengjøring av haller, fabrikker og lager?", answer: "Vi har bred erfaring fra industrimiljøer og følger egne rutiner og sikkerhetskrav for hver type anlegg." },
+  { question: "Hvordan ber jeg om et tilbud?", answer: "Du kan kontakte oss på telefon, via kontaktskjemaet eller på e-post. Vi ber om noen detaljer, og ved behov avtaler vi en gratis befaring for å vurdere jobben." },
+  { question: "Er tilbud og befaring gratis og uforpliktende?", answer: "Ja. Alle tilbud og befaringer er helt gratis og uforpliktende." },
+  { question: "Priser dere per kvadratmeter eller per tjeneste?", answer: "Det avhenger av oppdraget. Noen jobber prises per kvadratmeter, andre ut fra kompleksitet, nødvendige maskiner og tidsbruk." },
+  { question: "Tilbyr dere avtaler om regelmessig vedlikehold?", answer: "Ja. Vi lager vedlikeholdsplaner tilpasset behovene til hver bedrift og hver kunde." },
+  { question: "Har dere mulighet for hasteoppdrag?", answer: "Vi tilbyr hasteoppdrag når kapasiteten tillater det. Vi bekrefter mulig tidspunkt når du tar kontakt." },
+  { question: "Må området tømmes før dere starter?", answer: "Nei, vi tilpasser oss hvert enkelt tilfelle ut fra hvilken prosess som kreves. Vi kan dele opp arbeidet i soner for å unngå driftsstans." },
+  { question: "Jobber dere utenom vanlig arbeidstid for å unngå forstyrrelser?", answer: "Ja. Vi kan utføre oppdrag på kveldstid, i helger og til avtalte tider." },
+  { question: "Gir dere garanti på arbeidet som utføres?", answer: "Ja. Alle oppdrag omfattes av en kvalitetsgaranti som dekker feil i utførelse eller finish." },
+];
+
+export const homeFaqsByLang = {
+  es: homeFaqs,
+  en: homeFaqsEn,
+  ru: homeFaqsRu,
+  nl: homeFaqsNl,
+  de: homeFaqsDe,
+  no: homeFaqsNo,
+} satisfies Record<Language, FaqItem[]>;

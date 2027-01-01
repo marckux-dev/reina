@@ -7,13 +7,13 @@ import TrabajosCiudad from "../../components/TrabajosCiudad.astro";
 import ParallaxService from "../../components/ParallaxService.astro";
 import FaqService from "../../components/FaqService.astro";
 import ContactButton from "../../components/ContactButton.astro";
+import { localizedStaticPaths, type LocalizedLanguage } from "../../i18n/locales";
 
-export const getStaticPaths = (() => [
-  { params: { lang: "en" } },
-  { params: { lang: "ru" } },
-]) satisfies GetStaticPaths;
+export function getStaticPaths() {
+  return localizedStaticPaths;
+}
 
-const lang = Astro.params.lang as "en" | "ru";
+const lang = Astro.params.lang as LocalizedLanguage;
 const p = `/${lang}`;
 const siteUrl = "https://reinamultiservicios.es";
 const pageUrl = `${siteUrl}${p}/pulido-suelos-benidorm/`;
@@ -25,7 +25,7 @@ const imagesMap = import.meta.glob<ImageMetadata>(
 );
 const heroImageMeta = imagesMap[`../../assets/images/${heroImage}`];
 
-const t = {
+const t = ({
   en: {
     title: "Floor Polishing in Benidorm | Marble and Terrazzo",
     description:
@@ -140,7 +140,178 @@ const t = {
       },
     ],
   },
-}[lang];
+  nl: {
+    title: "Vloeren polijsten in Benidorm | Marmer & terrazzo",
+    description:
+      "Vloeren polijsten en kristalliseren in Benidorm: marmer, terrazzo en graniet voor hotels, appartementencomplexen en woningen. Gratis inspectie op locatie.",
+    h1: "Vloeren polijsten en kristalliseren in Benidorm",
+    subtitle:
+      "Wij herstellen de glans van marmer, terrazzo en graniet in hotels, complexen en woningen in Benidorm.",
+    serviceName: "Vloeren polijsten en kristalliseren in Benidorm",
+    serviceType: "Vloeren polijsten",
+    crumbs: { home: "Home", services: "Diensten", parent: "Polijsten & kristalliseren", page: "Vloeren polijsten in Benidorm" },
+    body: [
+      `<p>Bij <strong>Reina Multiservicios</strong> zijn wij gespecialiseerd in <strong>vloeren polijsten en kristalliseren in Benidorm</strong>. Wij behandelen marmer, terrazzo, graniet en natuursteen en brengen de oorspronkelijke glans en vlakheid terug met mechanisch slijpen, diamantslijpen en kristalliseren. Vanuit onze basis in La Nucía, op minder dan tien minuten van Benidorm, helpen wij snel particulieren, hotels en appartementencomplexen in de hele stad.</p>`,
+      `<p>Met ruim 30 jaar ervaring werken wij in woningen, villa's, winkels, hotellobby's en gemeenschappelijke ruimtes, steeds afgestemd op het materiaal en de belasting van de vloer.</p>`,
+      `<h2>Marmer en terrazzo polijsten in Benidorm</h2>
+      <p><strong>Marmer polijsten in Benidorm</strong> is een van onze meest gevraagde diensten, zowel in appartementen aan het Levante-strand als in villa's hoger in de stad. De behandeling verwijdert krassen, doffe plekken en loopslijtage en herstelt een glad, doorlopend oppervlak. Bij <strong>terrazzovloeren</strong>, die veel voorkomen in gebouwen uit de jaren 60 tot 90 in Benidorm, passen wij dezelfde techniek toe, inclusief het herstellen van open voegen wanneer nodig. Daarmee is het vervangen van de vloer vaak niet nodig.</p>`,
+      `<h2>Kristalliseren en opglanzen</h2>
+      <p>Na het polijsten brengen wij <strong>kristallisatie</strong> aan: een chemische behandeling die een glanzende, slijtvaste beschermlaag vormt en het dagelijkse onderhoud vergemakkelijkt. Voor vloeren die vooral glans zijn kwijtgeraakt bieden wij <strong>opglanzen</strong> met een roterende machine als snelle en voordelige onderhoudsoptie. Afhankelijk van de stijl van het pand realiseren wij een hoogglans spiegelafwerking of een rustigere zijdeglans.</p>`,
+      `<h2>Vloeren polijsten voor hotels en vakantieappartementen</h2>
+      <p>Benidorm is een hotelstad en de staat van een lobby- of gangvloer bepaalt de eerste indruk van uw gasten. Wij voeren <strong>vloeren polijsten en kristalliseren in hotels</strong> gefaseerd en tijdens rustige periodes uit, met machines met stofafzuiging om stof tot een minimum te beperken. Ook bieden wij <strong>periodieke onderhoudsplannen</strong> voor gekristalliseerde vloeren in drukbezochte zones, zodat de afwerking langer meegaat en een dure volledige renovatie wordt uitgesteld.</p>`,
+      `<h2>Vloeronderhoud voor appartementencomplexen en VvE's</h2>
+      <p>In entrees, trappenhuizen en gemeenschappelijke ruimtes van gebouwen in Benidorm herstellen wij versleten marmer- en terrazzovloeren en stellen wij een vast onderhoudsschema voor opglanzen op. Wij leveren een overzichtelijke offerte zodat de beheerder of het bestuur zonder verrassingen kan beslissen.</p>`,
+      `<h2>Werkgebied in Benidorm</h2>
+      <p>Wij werken in de hele gemeente: Rincón de Loix, Levante-strand, Poniente-strand, de oude binnenstad, La Cala de Finestrat, Salt de l'Aigua en het bedrijventerrein. Daarnaast werken wij regelmatig in <a href="${p}/pulido-suelos-altea/">Altea</a>, Finestrat, La Nucía, Villajoyosa, Calpe en Alicante stad.</p>`,
+    ],
+    cta: "Offerte voor vloeren polijsten in Benidorm",
+    worksTitle: "Uitgevoerde vloerprojecten in Benidorm",
+    slogan: "Vloeren in Benidorm met een nieuwe glans",
+    related: `<p>Op zoek naar een andere behandeling? Bekijk onze algemene dienst <a href="${p}/servicios/pulido-cristalizado-superficies/">oppervlakken polijsten en kristalliseren</a>, of onze <a href="${p}/servicios/tratamientos-superficies/">vloer- en oppervlaktebehandelingen</a> en <a href="${p}/servicios/limpieza-industrial/">industriële reiniging</a> in Benidorm en aan de Costa Blanca.</p>`,
+    faqTitle: "Veelgestelde vragen over vloeren polijsten in Benidorm",
+    faqs: [
+      {
+        question: "Wat kost het polijsten van een marmeren vloer in Benidorm?",
+        answer:
+          "De prijs hangt af van het oppervlak, de staat van de vloer en het benodigde proces (alleen opglanzen, volledig polijsten of polijsten met voegen herstellen en kristalliseren). Wij komen gratis langs in Benidorm om de vloer te inspecteren, op te meten en een vaste, vrijblijvende offerte te maken.",
+      },
+      {
+        question: "Werkt u voor hotels en vakantieappartementen in Benidorm?",
+        answer:
+          "Ja. Een groot deel van ons werk in Benidorm bestaat uit lobby's, gangen en algemene ruimtes van hotels en appartementencomplexen. Wij werken gefaseerd en tijdens rustige periodes om overlast te voorkomen, en bieden plannen voor periodiek onderhoud van de gekristalliseerde laag.",
+      },
+      {
+        question: "Moet de vloer worden uitgebroken of vervangen?",
+        answer:
+          "Nee. Polijsten en kristalliseren gebeuren op de bestaande vloer. Wij verwijderen slijtage, krassen en ingetrokken vlekken, herstellen open voegen waar nodig en brengen de oorspronkelijke glans terug. Alleen gebroken of loszittende tegels vragen mogelijk vooraf om een kleine reparatie.",
+      },
+      {
+        question: "Wat is het verschil tussen opglanzen en kristalliseren?",
+        answer:
+          "Opglanzen herstelt de glans met een roterende machine en is geschikt voor onderhoud of een lichte opfrisbeurt. Kristalliseren vormt daarnaast een chemische beschermlaag op de steen die beter bestand is tegen loopverkeer en langer meegaat — ideaal voor drukke hotels en complexen in Benidorm.",
+      },
+      {
+        question: "Wanneer kan de vloer weer belopen worden na de behandeling?",
+        answer:
+          "De vloer is nog dezelfde dag na het afronden van de kristallisatie normaal beloopbaar. De eerste uren is het raadzaam vocht te vermijden en matten bij de ingang te leggen. De volledige hardheid wordt binnen 24 tot 48 uur bereikt.",
+      },
+    ],
+  },
+  de: {
+    title: "Böden polieren in Benidorm | Marmor & Terrazzo",
+    description:
+      "Böden polieren und kristallisieren in Benidorm: Marmor, Terrazzo und Granit für Hotels, Wohnanlagen, Apartments und Häuser. Kostenlose Vor-Ort-Besichtigung.",
+    h1: "Böden polieren und kristallisieren in Benidorm",
+    subtitle:
+      "Wir geben Marmor, Terrazzo und Granit in Hotels, Wohnanlagen und Privathäusern in Benidorm ihren Glanz zurück.",
+    serviceName: "Böden polieren und kristallisieren in Benidorm",
+    serviceType: "Bodenpolieren",
+    crumbs: { home: "Startseite", services: "Leistungen", parent: "Polieren & Kristallisieren", page: "Böden polieren in Benidorm" },
+    body: [
+      `<p>Bei <strong>Reina Multiservicios</strong> sind wir auf das <strong>Polieren und Kristallisieren von Böden in Benidorm</strong> spezialisiert. Wir bearbeiten Marmor, Terrazzo, Granit und Naturstein und stellen Glanz sowie Planlage durch mechanisches Schleifen, Diamantschliff und Kristallisation wieder her. Durch unseren Standort in La Nucía — weniger als zehn Minuten von Benidorm entfernt — betreuen wir Eigentümer, Hotels und Wohnanlagen im gesamten Stadtgebiet schnell und zuverlässig.</p>`,
+      `<p>Mit über 30 Jahren Erfahrung arbeiten wir in Wohnungen, Villen, Geschäften, Hotellobbys und Gemeinschaftsflächen und passen jedes Verfahren exakt an Material und Nutzung an.</p>`,
+      `<h2>Marmor und Terrazzo polieren in Benidorm</h2>
+      <p><strong>Marmor polieren in Benidorm</strong> gehört zu unseren gefragtesten Leistungen — sowohl in Apartments am Levante-Strand als auch in Villen im oberen Stadtteil. Das Verfahren beseitigt Kratzer, Laufspuren und Abnutzung und stellt eine glatte, gleichmäßige Steinoberfläche her. Bei <strong>Terrazzoböden</strong>, die in Gebäuden der 1960er- bis 1990er-Jahre in Benidorm weit verbreitet sind, nutzen wir dieselbe Technik und sanieren offene Fugen vorab, sodass ein Austausch oft vermieden wird.</p>`,
+      `<h2>Kristallisation und Aufpolieren</h2>
+      <p>Nach dem Polieren folgt die <strong>Kristallisation</strong>, ein chemisches Verfahren, das eine glänzende, widerstandsfähige Schutzschicht bildet und die tägliche Reinigung erleichtert. Für Böden, die lediglich Glanz verloren haben, bieten wir das <strong>Aufpolieren</strong> mit einer Einscheibenmaschine als schnelle, wirtschaftliche Pflegemaßnahme an. Je nach Stil des Objekts erzielen wir einen Spiegelglanz oder eine dezentere Satin-Optik.</p>`,
+      `<h2>Bodenbearbeitung für Hotels und Ferienapartments</h2>
+      <p>Benidorm ist eine Hotelstadt, und der Zustand von Lobby- und Flurböden prägt den ersten Eindruck der Gäste. Wir führen das <strong>Polieren und Kristallisieren in Hotels</strong> in Abschnitten und in belegungsarmen Zeiten durch, mit Maschinen samt Staubabsaugung. Zudem bieten wir <strong>regelmäßige Pflegepläne</strong> für kristallisierte Böden in stark frequentierten Bereichen an, die die Lebensdauer verlängern und kostspielige Vollsanierungen aufschieben.</p>`,
+      `<h2>Bodenpflege für Eigentümergemeinschaften</h2>
+      <p>In Eingängen, Treppenhäusern und Gemeinschaftsbereichen von Gebäuden in Benidorm sanieren wir stark beanspruchte Marmor- und Terrazzoböden und richten ein festes Pflegeintervall ein. Sie erhalten ein transparent aufgeschlüsseltes Angebot für Hausverwaltung oder Eigentümergemeinschaft.</p>`,
+      `<h2>Einsatzgebiet in Benidorm</h2>
+      <p>Wir arbeiten im gesamten Stadtgebiet: Rincón de Loix, Levante-Strand, Poniente-Strand, Altstadt, La Cala de Finestrat, Salt de l'Aigua sowie im Gewerbegebiet. Regelmäßig sind wir auch in <a href="${p}/pulido-suelos-altea/">Altea</a>, Finestrat, La Nucía, Villajoyosa, Calpe und Alicante im Einsatz.</p>`,
+    ],
+    cta: "Angebot für Bodenpolieren in Benidorm",
+    worksTitle: "Abgeschlossene Bodenprojekte in Benidorm",
+    slogan: "Böden in Benidorm in neuem Glanz",
+    related: `<p>Suchen Sie eine andere Behandlung? Entdecken Sie unsere allgemeine Leistung <a href="${p}/servicios/pulido-cristalizado-superficies/">Oberflächen polieren und kristallisieren</a> sowie unsere <a href="${p}/servicios/tratamientos-superficies/">Oberflächenbehandlungen</a> und <a href="${p}/servicios/limpieza-industrial/">Industriereinigung</a> in Benidorm und an der Costa Blanca.</p>`,
+    faqTitle: "Häufige Fragen zum Bodenpolieren in Benidorm",
+    faqs: [
+      {
+        question: "Was kostet das Polieren eines Marmorbodens in Benidorm?",
+        answer:
+          "Der Preis richtet sich nach Fläche, Zustand und erforderlichem Verfahren (nur Aufpolieren, komplettes Polieren oder Polieren mit Fugensanierung und Kristallisation). Wir besichtigen den Boden kostenlos in Benidorm, messen die Fläche aus und erstellen ein unverbindliches Festangebot.",
+      },
+      {
+        question: "Arbeiten Sie für Hotels und Ferienapartments in Benidorm?",
+        answer:
+          "Ja. Ein großer Teil unserer Einsätze in Benidorm betrifft Lobbys, Flure und Gemeinschaftsflächen in Hotels und Apartmentanlagen. Wir arbeiten abschnittsweise und zu ruhigen Zeiten, um den Betrieb nicht zu stören, und bieten regelmäßige Pflegepläne an.",
+      },
+      {
+        question: "Muss der Boden entfernt oder neu verlegt werden?",
+        answer:
+          "Nein. Polieren und Kristallisieren erfolgen direkt auf dem vorhandenen Boden. Wir beseitigen Abnutzung, Kratzer und tiefsitzende Flecken, verfugen bei Bedarf neu und bringen den ursprünglichen Glanz zurück. Nur gebrochene oder lose Platten erfordern vorab eine punktuelle Ausbesserung.",
+      },
+      {
+        question: "Was ist der Unterschied zwischen Aufpolieren und Kristallisieren?",
+        answer:
+          "Aufpolieren frischt den Glanz mit einer Rotationsmaschine auf und eignet sich für die Unterhaltspflege. Die Kristallisation erzeugt zusätzlich eine chemische Schutzschicht auf dem Stein, die abriebfester und langlebiger ist — ideal für stark frequentierte Hotels und Wohnanlagen in Benidorm.",
+      },
+      {
+        question: "Wann ist der Boden nach der Behandlung wieder begehbar?",
+        answer:
+          "Der Boden kann noch am selben Tag nach Abschluss der Kristallisation normal betreten werden. In den ersten Stunden sollte er nicht nass werden; Matten an den Eingängen sind sinnvoll. Die volle Härte erreicht das Finish innerhalb von 24 bis 48 Stunden.",
+      },
+    ],
+  },
+  no: {
+    title: "Gulvpolering i Benidorm | Marmor og terrazzo",
+    description:
+      "Gulvpolering og krystallisering i Benidorm: marmor, terrazzo og granitt for hoteller, sameier, ferieleiligheter og boliger. Gratis befaring.",
+    h1: "Gulvpolering og krystallisering i Benidorm",
+    subtitle:
+      "Vi gir marmor, terrazzo og granitt tilbake glansen i hoteller, sameier og boliger i Benidorm.",
+    serviceName: "Gulvpolering og krystallisering i Benidorm",
+    serviceType: "Gulvpolering",
+    crumbs: { home: "Hjem", services: "Tjenester", parent: "Polering og krystallisering", page: "Gulvpolering i Benidorm" },
+    body: [
+      `<p>Hos <strong>Reina Multiservicios</strong> spesialiserer vi oss på <strong>gulvpolering og krystallisering i Benidorm</strong>. Vi jobber med marmor, terrazzo, granitt og naturstein, og får tilbake opprinnelig glans og jevnhet gjennom mekanisk sliping, diamantsliping og krystallisering. Fra basen vår i La Nucía, under ti minutter unna Benidorm, hjelper vi raskt både privatkunder, hoteller og sameier i hele byen.</p>`,
+      `<p>Med over 30 års erfaring jobber vi i leiligheter, villaer, butikker, hotellobbyer og fellesarealer, og tilpasser alltid behandlingen etter materialet og slitasjen.</p>`,
+      `<h2>Polering av marmor og terrazzo i Benidorm</h2>
+      <p><strong>Polering av marmor i Benidorm</strong> er en av de mest etterspurte tjenestene våre, både i leiligheter langs Levante-stranden og i villaer i øvre del av byen. Behandlingen fjerner riper, matte partier og gangslitasje og gir steinen en glatt, sammenhengende overflate. På <strong>terrazzogulv</strong>, som er svært vanlige i bygninger fra 1960- til 1990-tallet i Benidorm, bruker vi tilsvarende teknikk med fugeutbedring der fugene har åpnet seg, slik at du ofte slipper å bytte gulv.</p>`,
+      `<h2>Krystallisering og oppolering</h2>
+      <p>Etter poleringen påfører vi <strong>krystallisering</strong>, en kjemisk behandling som danner et blankt, slitesterkt beskyttelseslag og gjør daglig rengjøring enklere. For gulv som bare har mistet glansen, tilbyr vi <strong>oppolering</strong> med roterende maskin som et raskere og rimeligere vedlikeholdstiltak. Vi kan levere speilblank finish eller en mer dempet satengglans ut fra stilen i boligen eller bygget.</p>`,
+      `<h2>Gulvpolering for hoteller og ferieleiligheter</h2>
+      <p>Benidorm er en hotellby, og tilstanden på gulvet i lobby og korridorer setter førsteinntrykket for gjestene. Vi utfører <strong>gulvpolering og krystallisering på hoteller</strong> i etapper og i rolige perioder, med maskiner med støvavsug for å holde støvmengden på et minimum. Vi tilbyr også <strong>regelmessige vedlikeholdsplaner</strong> for krystalliserte gulv i trafikkerte områder, som forlenger levetiden og utsetter behovet for en full restaurering.</p>`,
+      `<h2>Gulvvedlikehold for sameier og borettslag</h2>
+      <p>I inngangspartier, trapperom og fellesarealer i bygninger i Benidorm restaurerer vi slitte marmor- og terrazzogulv og setter opp faste intervaller for oppolering. Vi leverer et oversiktlig tilbud som gjør det enkelt for styret eller forretningsføreren å ta stilling uten overraskelser.</p>`,
+      `<h2>Områder vi dekker i Benidorm</h2>
+      <p>Vi dekker hele kommunen: Rincón de Loix, Levante-stranden, Poniente-stranden, gamlebyen, La Cala de Finestrat, Salt de l'Aigua og industriområdet. Vi jobber også jevnlig i <a href="${p}/pulido-suelos-altea/">Altea</a>, Finestrat, La Nucía, Villajoyosa, Calpe og Alicante by.</p>`,
+    ],
+    cta: "Be om tilbud på gulvpolering i Benidorm",
+    worksTitle: "Utførte gulvpoleringsoppdrag i Benidorm",
+    slogan: "Gulv i Benidorm med ny glans",
+    related: `<p>Ser du etter en annen behandling? Se vår generelle tjeneste for <a href="${p}/servicios/pulido-cristalizado-superficies/">polering og krystallisering av overflater</a>, eller våre <a href="${p}/servicios/tratamientos-superficies/">overflatebehandlinger</a> og <a href="${p}/servicios/limpieza-industrial/">industrirengjøring</a> i Benidorm og på Costa Blanca.</p>`,
+    faqTitle: "Ofte stilte spørsmål om gulvpolering i Benidorm",
+    faqs: [
+      {
+        question: "Hva koster det å polere et marmorgulv i Benidorm?",
+        answer:
+          "Prisen avhenger av arealet, tilstanden på gulvet og hvilken prosess som trengs (kun oppolering, full polering eller polering med fugeutbedring og krystallisering). Vi kommer på gratis befaring i Benidorm for å vurdere gulvet, måle opp og gi deg et fast, uforpliktende tilbud.",
+      },
+      {
+        question: "Jobber dere for hoteller og ferieleiligheter i Benidorm?",
+        answer:
+          "Ja. En stor del av oppdragene våre i Benidorm gjelder lobbyer, korridorer og fellesarealer på hoteller og leilighetskomplekser. Vi organiserer arbeidet trinnvis og i rolige perioder for ikke å forstyrre driften, og tilbyr vedlikeholdsplaner for det krystalliserte laget.",
+      },
+      {
+        question: "Må gulvet rives eller flisene byttes ut?",
+        answer:
+          "Nei. Polering og krystallisering utføres rett på det eksisterende gulvet. Vi fjerner slitasje, riper og inngrodde flekker, fuger om der det trengs og får tilbake glansen. Bare ødelagte eller løse fliser kan kreve en mindre reparasjon i forkant.",
+      },
+      {
+        question: "Hva er forskjellen mellom oppolering og krystallisering?",
+        answer:
+          "Oppolering frisker opp glansen med roterende maskin og passer til vedlikehold. Krystallisering danner i tillegg et kjemisk beskyttelseslag på steinen som tåler mer trafikk og varer lenger — perfekt for travle hoteller og sameier i Benidorm.",
+      },
+      {
+        question: "Når kan man gå på gulvet etter behandlingen?",
+        answer:
+          "Gulvet kan brukes som vanlig samme dag som krystalliseringen er ferdig. De første timene bør man unngå fukt og legge matter ved inngangene. Finishen oppnår full hardhet i løpet av de neste 24 til 48 timene.",
+      },
+    ],
+  },
+} satisfies Record<LocalizedLanguage, Record<string, unknown>>)[lang];
 ---
 
 <MainLayout title={t.title} description={t.description} ogImage={heroImageMeta?.src}>

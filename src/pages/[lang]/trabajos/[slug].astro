@@ -9,19 +9,27 @@ import Breadcrumb from '../../../components/Breadcrumb.astro';
 import Gallery from '../../../components/Gallery.astro';
 import InstagramReel from '../../../components/InstagramReel.astro';
 import { findLocalLanding } from '../../../data/localLandings';
+import {
+  defaultLang,
+  localizedLocales,
+  getLocaleConfig,
+  assertSameSlugs,
+  type LocalizedLanguage,
+} from '../../../i18n/locales';
 
 export const getStaticPaths = (async () => {
-  const [trabajosEn, trabajosRu] = await Promise.all([
-    getCollection('trabajos-en'),
-    getCollection('trabajos-ru'),
-  ]);
-  return [
-    ...trabajosEn.map(entry => ({ params: { lang: 'en', slug: entry.slug }, props: { entry } })),
-    ...trabajosRu.map(entry => ({ params: { lang: 'ru', slug: entry.slug }, props: { entry } })),
-  ];
+  const baseTrabajos = await getCollection(getLocaleConfig(defaultLang).trabajosCollection);
+  const baseSlugs = baseTrabajos.map(t => t.slug);
+  const paths = [];
+  for (const locale of localizedLocales) {
+    const entries = await getCollection(locale.trabajosCollection);
+    assertSameSlugs(locale.code, 'trabajos', baseSlugs, entries.map(e => e.slug));
+    paths.push(...entries.map(entry => ({ params: { lang: locale.code, slug: entry.slug }, props: { entry } })));
+  }
+  return paths;
 }) satisfies GetStaticPaths;
 
-const { lang } = Astro.params as { lang: 'en' | 'ru' };
+const { lang } = Astro.params as { lang: LocalizedLanguage };
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const data = entry.data;
@@ -42,7 +50,7 @@ function getRuInCity(city: string): string {
   return form;
 }
 
-const t = {
+const t = ({
   en: {
     home: 'Home', works: 'Works',
     ctaTitle: (city: string) => `Do you need this service in ${city} or nearby?`,
@@ -61,7 +69,43 @@ const t = {
     landingIntro: 'Подробнее об услуге',
     landingOutro: '— процесс работы, районы обслуживания и частые вопросы.',
   },
-}[lang];
+  nl: {
+    home: 'Home', works: 'Projecten',
+    ctaTitle: (city: string) => `Heeft u deze dienst nodig in ${city} of omgeving?`,
+    ctaDesc: 'Wij komen vrijblijvend langs voor een inspectie op locatie. Vertel ons over uw project en wij sturen een offerte.',
+    ctaQuote: 'Offerte aanvragen',
+    ctaService: 'Bekijk dienst:',
+    landingIntro: 'Meer over onze dienst',
+    landingOutro: '— werkwijze, werkgebied en veelgestelde vragen.',
+  },
+  de: {
+    home: 'Startseite', works: 'Referenzen',
+    ctaTitle: (city: string) => `Benötigen Sie diese Leistung in ${city} oder Umgebung?`,
+    ctaDesc: 'Wir bieten unverbindliche Vor-Ort-Besichtigungen an. Schildern Sie uns Ihr Projekt und wir erstellen ein Angebot.',
+    ctaQuote: 'Angebot anfordern',
+    ctaService: 'Leistung ansehen:',
+    landingIntro: 'Mehr über unsere Leistung',
+    landingOutro: '— Ablauf, Einsatzgebiet und häufige Fragen.',
+  },
+  no: {
+    home: 'Hjem', works: 'Prosjekter',
+    ctaTitle: (city: string) => `Trenger du denne tjenesten i ${city} eller nærområdet?`,
+    ctaDesc: 'Vi kommer på gratis og uforpliktende befaring. Fortell oss om prosjektet ditt, så sender vi et tilbud.',
+    ctaQuote: 'Be om tilbud',
+    ctaService: 'Se tjeneste:',
+    landingIntro: 'Les mer om tjenesten',
+    landingOutro: '— hvordan vi jobber, hvilke områder vi dekker og vanlige spørsmål.',
+  },
+} satisfies Record<LocalizedLanguage, {
+  home: string;
+  works: string;
+  ctaTitle: (city: string) => string;
+  ctaDesc: string;
+  ctaQuote: string;
+  ctaService: string;
+  landingIntro: string;
+  landingOutro: string;
+}>)[lang];
 
 // Landing local de la misma ciudad y servicio. La ciudad se toma del trabajo en español,
 // porque en ruso viene traducida (Бенидорм).

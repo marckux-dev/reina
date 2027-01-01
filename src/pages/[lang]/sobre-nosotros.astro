@@ -4,15 +4,15 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import HeroService from '../../components/HeroService.astro';
 import FeaturesService from '../../components/FeaturesService.astro';
 import ContactButton from '../../components/ContactButton.astro';
+import { localizedStaticPaths, type LocalizedLanguage } from '../../i18n/locales';
 
-export const getStaticPaths = (() => [
-  { params: { lang: 'en' } },
-  { params: { lang: 'ru' } },
-]) satisfies GetStaticPaths;
+export function getStaticPaths() {
+  return localizedStaticPaths;
+}
 
-const { lang } = Astro.params;
+const { lang } = Astro.params as { lang: LocalizedLanguage };
 
-const t = {
+const t = ({
   en: {
     metaTitle: 'About Us — Industrial Cleaning Company in Alicante',
     metaDesc: 'Reina Multiservicios: industrial cleaning and surface treatment company in Alicante with over 30 years of experience. Professional machinery and guaranteed results.',
@@ -69,7 +69,91 @@ const t = {
     ctaDesc: 'Мы будем рады проконсультировать вас и предложить индивидуальную смету без обязательств.',
     ctaBtn: 'Связаться с нами',
   },
-}[lang];
+  nl: {
+    metaTitle: 'Over ons — Industriële reiniging in Alicante',
+    metaDesc: 'Reina Multiservicios: specialist in industriële reiniging en oppervlaktebehandeling in Alicante met ruim 30 jaar ervaring. Gegarandeerd resultaat.',
+    heroTitle: 'Over ons',
+    heroSubtitle: 'Vakmensen in industriële reiniging en oppervlaktebehandelingen met ruim 30 jaar ervaring',
+    h2: 'Reina Multiservicios Costablanca',
+    p1: 'Reina Multiservicios Costablanca S.L. is een bedrijf dat gespecialiseerd is in industriële reiniging, polijsten, kristalliseren en technische oppervlaktebehandelingen, met een team dat ruim 30 jaar ervaring in de sector heeft. In al die decennia hebben wij onze werkmethoden voortdurend ontwikkeld en verfijnd om steeds doeltreffende, duurzame en op maat gemaakte resultaten te leveren.',
+    p2: 'Wij werken voor industrie, hotels, appartementencomplexen en VvE\'s, bedrijven, winkels en particuliere klanten, waarbij elk project persoonlijk en professioneel wordt benaderd. Wij analyseren elke omgeving om de meest geschikte technieken en producten toe te passen en zo maximale reinheid, veiligheid en bescherming van de oppervlakken te garanderen.',
+    p3: 'Onze filosofie berust op vakmanschap, het gebruik van moderne professionele machines en de strikte naleving van veiligheids- en arbonormen bij iedere opdracht. Zo bieden wij een betrouwbare, efficiënte dienstverlening volgens de hoogste kwaliteitsnormen.',
+    p4: 'Bij Reina Multiservicios Costablanca S.L. staan korte lijnen, betrouwbaarheid en vertrouwen centraal in de relatie met onze klanten. Wij staan altijd klaar om u te adviseren, vragen te beantwoorden en een vrijblijvende offerte op maat op te stellen.',
+    p5: 'Neem contact met ons op en ontdek hoe wij u kunnen helpen uw pand en vloeren onberispelijk schoon, veilig en in topconditie te houden. Wij denken graag met u mee voor de beste oplossing voor uw project.',
+    howWeWork: 'Onze werkwijze',
+    w1: 'Elk project begint met een grondige inspectie van het oppervlak, de staat van het materiaal en uw concrete wensen. Op basis daarvan kiezen wij de meest geschikte processen, producten en machines.',
+    w2: 'Wij passen ons aan locaties in bedrijf aan en plannen het werk in fasen, per zone of op afgesproken tijden om overlast voor de dagelijkse gang van zaken te minimaliseren.',
+    w3: 'Wij bieden zowel eenmalige opdrachten als plannen voor periodiek onderhoud, afgestemd op de behoeften van iedere klant.',
+    features: [
+      'Ruim 30 jaar ervaring in de sector.',
+      'Specialisten in industriële reiniging en technische behandelingen.',
+      'Professionele machines en specifieke producten voor elk oppervlak.',
+      'Strikte naleving van de veiligheidsvoorschriften.',
+      'Aanpassing aan operationele omgevingen zonder bedrijfsonderbreking.',
+      'Gratis offertes en vrijblijvende inspecties op locatie.',
+      'Duurzame resultaten en kwaliteitsgarantie.',
+    ],
+    ctaTitle: 'Zullen we uw project bespreken?',
+    ctaDesc: 'Wij adviseren u graag en stellen een vrijblijvende offerte op maat op.',
+    ctaBtn: 'Neem contact op',
+  },
+  de: {
+    metaTitle: 'Über uns — Industriereinigung in Alicante',
+    metaDesc: 'Reina Multiservicios: Fachbetrieb für Industriereinigung und Bodenbehandlung in Alicante mit über 30 Jahren Erfahrung. Moderne Technik und Garantie.',
+    heroTitle: 'Über uns',
+    heroSubtitle: 'Spezialisten für Industriereinigung und Oberflächenbehandlungen mit über 30 Jahren Erfahrung',
+    h2: 'Reina Multiservicios Costablanca',
+    p1: 'Die Reina Multiservicios Costablanca S.L. ist ein auf Industriereinigung, Polieren, Kristallisation und technische Oberflächenbehandlungen spezialisiertes Unternehmen mit einem Team, das über mehr als 30 Jahre Branchenerfahrung verfügt. In diesen Jahrzehnten haben wir unsere Arbeitsmethoden kontinuierlich weiterentwickelt und verfeinert, um stets wirksame, langlebige und bedarfsgerechte Ergebnisse zu erzielen.',
+    p2: 'Wir betreuen Industriebetriebe, Hotels, Eigentümergemeinschaften, Unternehmen, Ladengeschäfte und Privatkunden und gehen jedes Projekt individuell und professionell an. Wir prüfen jedes Umfeld genau, um die geeignetsten Techniken und Produkte einzusetzen und maximale Sauberkeit, Sicherheit und Materialschonung zu gewährleisten.',
+    p3: 'Unsere Philosophie basiert auf sauberem Handwerk, dem Einsatz moderner Profimaschinen sowie der konsequenten Einhaltung von Arbeitssicherheits- und Präventionsvorschriften bei jedem Einsatz. So bieten wir eine zuverlässige und effiziente Dienstleistung nach höchsten Qualitätsmaßstäben.',
+    p4: 'Bei Reina Multiservicios Costablanca S.L. stehen Kundennähe, Seriosität und Vertrauen im Mittelpunkt unserer Arbeit. Wir beraten Sie jederzeit gerne, beantworten Ihre Fragen und erstellen Ihnen ein unverbindliches Angebot, das genau zu Ihren Anforderungen passt.',
+    p5: 'Kontaktieren Sie uns und erfahren Sie, wie wir dazu beitragen können, Ihre Räumlichkeiten makellos sauber, sicher und in erstklassigem Zustand zu halten. Wir finden gerne die passende Lösung für Ihr Projekt.',
+    howWeWork: 'Unsere Arbeitsweise',
+    w1: 'Jedes Projekt beginnt mit einer Vorab-Analyse der Oberfläche, des Materialzustands und Ihres tatsächlichen Bedarfs. Darauf aufbauend wählen wir die optimalen Verfahren, Produkte und Maschinen aus.',
+    w2: 'Wir passen uns an laufende Betriebe an und planen die Arbeiten in Phasen, nach Zonen oder zu individuell vereinbarten Zeiten, um Störungen im Alltag auf ein Minimum zu reduzieren.',
+    w3: 'Wir bieten sowohl Einzeleinsätze als auch Verträge für regelmäßige Unterhaltspflege, individuell abgestimmt auf jeden Kunden.',
+    features: [
+      'Über 30 Jahre Erfahrung in der Branche.',
+      'Spezialisten für Industriereinigung und technische Behandlungen.',
+      'Professionelle Maschinen und abgestimmte Produkte für jede Oberfläche.',
+      'Strikte Einhaltung aller Sicherheitsvorschriften.',
+      'Arbeiten im laufenden Betrieb ohne Unterbrechung Ihrer Abläufe.',
+      'Kostenlose Angebote und unverbindliche Vor-Ort-Besichtigungen.',
+      'Langlebige Ergebnisse und Qualitätsgarantie.',
+    ],
+    ctaTitle: 'Sprechen wir über Ihr Projekt?',
+    ctaDesc: 'Wir beraten Sie gerne und erstellen Ihnen ein persönliches, unverbindliches Angebot.',
+    ctaBtn: 'Kontakt aufnehmen',
+  },
+  no: {
+    metaTitle: 'Om oss — Industrirengjøring i Alicante',
+    metaDesc: 'Reina Multiservicios: fagbedrift innen industrirengjøring og gulvbehandling i Alicante med over 30 års erfaring. Proffutstyr og kvalitetsgaranti.',
+    heroTitle: 'Om oss',
+    heroSubtitle: 'Fagfolk innen industrirengjøring og overflatebehandling med over 30 års erfaring',
+    h2: 'Reina Multiservicios Costablanca',
+    p1: 'Reina Multiservicios Costablanca S.L. er et selskap som spesialiserer seg på industrirengjøring, polering, krystallisering og teknisk overflatebehandling, med et team som har over 30 års erfaring i bransjen. Gjennom disse tiårene har vi utviklet og forbedret metodene våre for alltid å levere effektive, varige resultater tilpasset hver enkelt kunde.',
+    p2: 'Vi jobber for industribedrifter, hoteller, sameier og borettslag, bedrifter, butikker og privatkunder, med en personlig og profesjonell tilnærming til hvert prosjekt. Vi vurderer hvert miljø nøye for å velge riktige metoder og produkter, slik at vi sikrer høyeste nivå av renhold, sikkerhet og skånsom behandling av overflatene.',
+    p3: 'Filosofien vår bygger på godt håndverk, bruk av moderne proffmaskiner og streng etterlevelse av regler for helse, miljø og sikkerhet i hvert oppdrag. Det gir oss mulighet til å levere pålitelige og effektive tjenester etter de høyeste kvalitetsstandardene.',
+    p4: 'Hos Reina Multiservicios Costablanca S.L. setter vi nærhet, seriøsitet og tillit som grunnpilarer i kundeforholdet. Vi er alltid klare til å gi råd, svare på spørsmål og gi deg et uforpliktende tilbud tilpasset dine behov.',
+    p5: 'Ta kontakt med oss og finn ut hvordan vi kan hjelpe deg med å holde lokalene dine plettfrie, trygge og i topp stand. Vi bistår deg gjerne med den løsningen som passer best til prosjektet ditt.',
+    howWeWork: 'Slik jobber vi',
+    w1: 'Hvert prosjekt starter med en grundig vurdering av overflaten, materialets tilstand og hva du faktisk trenger. Deretter velger vi de mest egnede prosessene, produktene og maskinene.',
+    w2: 'Vi tilpasser oss bygg og lokaler i drift og planlegger arbeidet trinnvis, sonevis eller til avtalte tider for å forstyrre den daglige driften minst mulig.',
+    w3: 'Vi tilbyr både enkeltoppdrag og avtaler om regelmessig vedlikehold, skreddersydd etter behovene til hver kunde.',
+    features: [
+      'Over 30 års erfaring i bransjen.',
+      'Spesialister på industrirengjøring og tekniske behandlinger.',
+      'Proffmaskiner og spesialprodukter for alle typer overflater.',
+      'Streng etterlevelse av sikkerhetsforskrifter.',
+      'Tilpasser oss lokaler i drift uten å stanse aktiviteten.',
+      'Gratis tilbud og uforpliktende befaring.',
+      'Varige resultater og kvalitetsgaranti.',
+    ],
+    ctaTitle: 'Skal vi snakke om prosjektet ditt?',
+    ctaDesc: 'Vi gir deg gjerne råd og sender et personlig, uforpliktende tilbud.',
+    ctaBtn: 'Kontakt oss',
+  },
+} satisfies Record<LocalizedLanguage, Record<string, unknown>>)[lang];
 ---
 
 <MainLayout title={t.metaTitle} description={t.metaDesc}>

@@ -4,15 +4,15 @@ import MainLayout from '../../../layouts/MainLayout.astro';
 import Card from '../../../components/Card.astro';
 import ContactButton from '../../../components/ContactButton.astro';
 import { getCollection } from 'astro:content';
+import { localizedStaticPaths, getLocaleConfig, type LocalizedLanguage } from '../../../i18n/locales';
 
-export const getStaticPaths = (() => [
-  { params: { lang: 'en' } },
-  { params: { lang: 'ru' } },
-]) satisfies GetStaticPaths;
+export function getStaticPaths() {
+  return localizedStaticPaths;
+}
 
-const { lang } = Astro.params;
+const { lang } = Astro.params as { lang: LocalizedLanguage };
 
-const t = {
+const t = ({
   en: {
     metaTitle: 'Industrial Cleaning & Surface Treatment Services',
     metaDesc: 'Industrial cleaning, floor polishing and surface treatment services in Alicante and Costa Blanca. Hotels, companies, residents\' associations and private clients. Free quote.',
@@ -25,9 +25,27 @@ const t = {
     h1: 'Наши услуги',
     quote: 'Запросить смету',
   },
-}[lang];
+  nl: {
+    metaTitle: 'Industriële reiniging en oppervlaktebehandeling',
+    metaDesc: 'Industriële reiniging, vloeren polijsten en oppervlaktebehandeling in Alicante en Costa Blanca. Hotels, bedrijven, VvE\'s en particulieren.',
+    h1: 'Onze diensten',
+    quote: 'Offerte aanvragen',
+  },
+  de: {
+    metaTitle: 'Industriereinigung & Oberflächenbehandlung',
+    metaDesc: 'Industriereinigung, Bodenpolieren und Oberflächenbehandlungen in Alicante und Costa Blanca. Hotels, Betriebe, Eigentümergemeinschaften und Privatkunden.',
+    h1: 'Unsere Leistungen',
+    quote: 'Angebot anfordern',
+  },
+  no: {
+    metaTitle: 'Industrirengjøring og overflatebehandling',
+    metaDesc: 'Industrirengjøring, gulvpolering og overflatebehandling i Alicante og på Costa Blanca. Hoteller, bedrifter, sameier og privatkunder. Gratis tilbud.',
+    h1: 'Våre tjenester',
+    quote: 'Be om tilbud',
+  },
+} satisfies Record<LocalizedLanguage, Record<string, string>>)[lang];
 
-const collectionName = lang === 'ru' ? 'services-ru' : 'services-en';
+const collectionName = getLocaleConfig(lang).servicesCollection;
 const services = (await getCollection(collectionName))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---

@@ -6,13 +6,13 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import TrabajosCiudad from "../../components/TrabajosCiudad.astro";
 import FaqService from "../../components/FaqService.astro";
 import ContactButton from "../../components/ContactButton.astro";
+import { localizedStaticPaths, type LocalizedLanguage } from "../../i18n/locales";
 
-export const getStaticPaths = (() => [
-  { params: { lang: "en" } },
-  { params: { lang: "ru" } },
-]) satisfies GetStaticPaths;
+export function getStaticPaths() {
+  return localizedStaticPaths;
+}
 
-const lang = Astro.params.lang as "en" | "ru";
+const lang = Astro.params.lang as LocalizedLanguage;
 const p = `/${lang}`;
 const siteUrl = "https://reinamultiservicios.es";
 const pageUrl = `${siteUrl}${p}/limpieza-industrial-benidorm/`;
@@ -24,7 +24,7 @@ const imagesMap = import.meta.glob<ImageMetadata>(
 );
 const heroImageMeta = imagesMap[`../../assets/images/${heroImage}`];
 
-const t = {
+const t = ({
   en: {
     title: "Industrial Cleaning in Benidorm | Hotels and Warehouses",
     description:
@@ -105,7 +105,127 @@ const t = {
       },
     ],
   },
-}[lang];
+  nl: {
+    title: "Industriële reiniging in Benidorm | Hotels & hallen",
+    description:
+      "Industriële reiniging in Benidorm voor hotels en bedrijfshallen: technisch tapijt, plafonds en intensief belaste oppervlakken. Bekijk echte projecten.",
+    h1: "Industriële reiniging in Benidorm",
+    subtitle:
+      "Technische reiniging in hotels en bedrijfshallen, met machines en methoden passend bij elk oppervlak.",
+    serviceType: "Industriële reiniging",
+    crumbs: { home: "Home", services: "Diensten", parent: "Industriële reiniging" },
+    body: [
+      `<p>Onze <strong>industriële reiniging in Benidorm</strong> is bedoeld voor panden die meer vragen dan reguliere schoonmaak. Wij werken in hotels en bedrijfshallen met grote oppervlakken of materialen die specifieke machines, producten en werkwijzen vereisen. Vooraf beoordelen wij het materiaal, de soort vervuiling en de bereikbaarheid.</p>`,
+      `<h2>Technische tapijtreiniging in hotels</h2>
+      <p>Bij het <a href="${p}/trabajos/limpieza-moqueta-hotel-benidorm/">MedPlaya Hotel Río Park</a> hebben wij geweven pvc-wandbekleding en tapijt in gangen en loopzones gereinigd. Het doel was vastzittend vuil te verwijderen zonder het materiaal te beschadigen of de droogtijd onnodig te verlengen. Reiniging in een hotel plannen wij rond de bewegingen van gasten en het gebruik van elke ruimte.</p>`,
+      `<h2>Hogedrukreiniging in bedrijfshallen</h2>
+      <p>Wij hebben ook het <a href="${p}/trabajos/limpieza-agua-a-presion-techo-nave-benidorm/">plafond van een bedrijfshal in Benidorm onder hogedruk gereinigd</a>. Daarmee zijn vocht, schimmel en hardnekkige aanslag verwijderd op een plek waar standaardmethoden tekortschoten. Wij stemmen de techniek af op het oppervlak en het type vervuiling, zodat er gecontroleerd gewerkt wordt.</p>`,
+      `<h2>Eenmalige opdrachten en onderhoud</h2>
+      <p>Wij kunnen een specifieke zone aanpakken of een plan voor periodieke reiniging opstellen voor intensief gebruikte locaties. Elk voorstel vertrekt vanuit de werkelijke situatie: oppervlakte, materiaal, toegang en beschikbare werktijden. Wij bedienen Benidorm vanuit onze vestiging in La Nucía en werken aan de hele Costa Blanca.</p>`,
+    ],
+    cta: "Offerte voor industriële reiniging aanvragen",
+    worksTitle: "Projecten industriële reiniging in Benidorm",
+    related: `<p>Bekijk al onze <a href="${p}/servicios/limpieza-industrial/">diensten voor industriële reiniging</a>. Voor gevels en grote glaspartijen vindt u hier <a href="${p}/limpieza-cristales-benidorm/">glasbewassing in Benidorm</a>; wij verzorgen ook <a href="${p}/pulido-suelos-benidorm/">vloeren polijsten in Benidorm</a>.</p>`,
+    faqTitle: "Veelgestelde vragen over industriële reiniging in Benidorm",
+    faqs: [
+      {
+        question: "Welke industriële reiniging voert u uit in Benidorm?",
+        answer:
+          "Wij hebben technische reinigingen uitgevoerd in hotels en bedrijfshallen in Benidorm, waaronder dieptereiniging van vinyltapijt en hogedrukreiniging van een industrieel plafond. De methode wordt aangepast aan het materiaal en de staat van elke ondergrond.",
+      },
+      {
+        question: "Kunt u werken in een hotel dat geopend blijft?",
+        answer:
+          "Wij stemmen het werkplan af met de hotelmanager en behandelen zones gefaseerd om overlast voor gasten en personeel te beperken. Omvang en planning worden per opdracht vastgesteld.",
+      },
+      {
+        question: "Hoe wordt een offerte opgesteld?",
+        answer:
+          "Wij hebben gegevens nodig over het oppervlak, het materiaal, de staat en de toegankelijkheid. Op basis daarvan stellen wij de aanpak voor en maken wij een offerte op maat.",
+      },
+    ],
+  },
+  de: {
+    title: "Industriereinigung in Benidorm | Hotels & Hallen",
+    description:
+      "Industriereinigung in Benidorm für Hotels und Hallen: technische Beläge, Decken und anspruchsvolle Flächen. Praxisbeispiele ansehen und Angebot anfordern.",
+    h1: "Industriereinigung in Benidorm",
+    subtitle:
+      "Technische Reinigung in Hotels und Hallen mit Maschinen und Verfahren, die auf jede Oberfläche abgestimmt sind.",
+    serviceType: "Industriereinigung",
+    crumbs: { home: "Startseite", services: "Leistungen", parent: "Industriereinigung" },
+    body: [
+      `<p>Unsere <strong>Industriereinigung in Benidorm</strong> richtet sich an Objekte, die mehr als eine klassische Unterhaltsreinigung benötigen. Wir arbeiten in Hotels und Industriehallen mit großen Flächen oder Materialien, die besondere Maschinen, Reinigungsmittel und Verfahren erfordern. Vor Arbeitsbeginn prüfen wir Material, Verschmutzungsart und Zugänge.</p>`,
+      `<h2>Reinigung technischer Beläge in Hotels</h2>
+      <p>Im <a href="${p}/trabajos/limpieza-moqueta-hotel-benidorm/">MedPlaya Hotel Río Park</a> haben wir gewebte PVC-Wandbeläge in Fluren und Laufzonen gereinigt. Ziel war es, tiefsitzenden Schmutz zu entfernen, ohne das Material zu beschädigen oder lange Trocknungszeiten zu verursachen. Reinigungsarbeiten in Hotels planen wir passend zum Gästeaufkommen und zur Nutzung der jeweiligen Bereiche.</p>`,
+      `<h2>Hochdruckreinigung in Industriehallen</h2>
+      <p>Außerdem haben wir die <a href="${p}/trabajos/limpieza-agua-a-presion-techo-nave-benidorm/">Decke einer Industriehalle in Benidorm mit Hochdruck gereinigt</a>. Dabei wurden Feuchtigkeit, Schimmel und hartnäckige Ablagerungen in einem Bereich entfernt, in dem herkömmliche Methoden nicht ausreichten. Das Verfahren wählen wir gezielt nach Oberfläche und Verschmutzung aus, um kontrolliert zu arbeiten.</p>`,
+      `<h2>Einzeleinsätze und regelmäßige Pflege</h2>
+      <p>Wir bearbeiten gezielt einzelne Bereiche oder erstellen einen Plan für regelmäßige Reinigungen in stark frequentierten Objekten. Jeder Vorschlag orientiert sich am tatsächlichen Bedarf: Fläche, Material, Zugang und freie Zeitfenster. Wir betreuen Benidorm von unserem Standort in La Nucía aus und sind an der gesamten Costa Blanca tätig.</p>`,
+    ],
+    cta: "Angebot für Industriereinigung anfordern",
+    worksTitle: "Referenzen Industriereinigung in Benidorm",
+    related: `<p>Entdecken Sie alle unsere <a href="${p}/servicios/limpieza-industrial/">Leistungen der Industriereinigung</a>. Für Fassaden und große Glasflächen bieten wir <a href="${p}/limpieza-cristales-benidorm/">Glasreinigung in Benidorm</a>; zudem übernehmen wir <a href="${p}/pulido-suelos-benidorm/">Böden polieren in Benidorm</a>.</p>`,
+    faqTitle: "Häufige Fragen zur Industriereinigung in Benidorm",
+    faqs: [
+      {
+        question: "Welche Art von Industriereinigung bieten Sie in Benidorm an?",
+        answer:
+          "Wir haben technische Reinigungen in Hotels und Industriehallen in Benidorm durchgeführt, darunter die Tiefenreinigung von Vinylbelägen und die Hochdruckreinigung einer Hallendecke. Die Methode wird stets an Material und Zustand angepasst.",
+      },
+      {
+        question: "Können Sie in einem geöffneten Hotel arbeiten?",
+        answer:
+          "Wir planen den Einsatz gemeinsam mit der Hotelleitung in Teilbereichen, um Störungen für Gäste und Personal gering zu halten. Umfang und Zeitplan werden für jeden Auftrag abgestimmt.",
+      },
+      {
+        question: "Wie wird das Angebot erstellt?",
+        answer:
+          "Wir benötigen Angaben zu Fläche, Material, Zustand und Zugänglichkeit. Auf dieser Basis schlagen wir das Verfahren vor und erstellen ein passgenaues Angebot.",
+      },
+    ],
+  },
+  no: {
+    title: "Industrirengjøring i Benidorm | Hotell og haller",
+    description:
+      "Industrirengjøring i Benidorm for hoteller og industrihaller: tekniske tepper, tak og krevende flater. Se utførte oppdrag og be om uforpliktende tilbud.",
+    h1: "Industrirengjøring i Benidorm",
+    subtitle:
+      "Teknisk rengjøring i hoteller og haller, med maskiner og metoder tilpasset hver enkelt overflate.",
+    serviceType: "Industrirengjøring",
+    crumbs: { home: "Hjem", services: "Tjenester", parent: "Industrirengjøring" },
+    body: [
+      `<p>Vår tjeneste for <strong>industrirengjøring i Benidorm</strong> er laget for bygg som krever mer enn vanlig daglig renhold. Vi jobber i hoteller og industrihaller med store arealer eller materialer som krever spesielle maskiner, produkter og rutiner. Før oppstart vurderer vi materialet, smusstypen og tilkomsten.</p>`,
+      `<h2>Rens av tekniske belegg på hotell</h2>
+      <p>På <a href="${p}/trabajos/limpieza-moqueta-hotel-benidorm/">MedPlaya Hotel Río Park</a> rengjorde vi vevde PVC-veggtepper i korridorer og gjennomgangssoner. Målet var å fjerne inngrodd smuss uten å skade materialet eller gi unødvendig lang tørketid. Rengjøring på hotell planlegges rundt gjestenes bruk av lokalene.</p>`,
+      `<h2>Høytrykksspyling i industrihaller</h2>
+      <p>Vi har også utført <a href="${p}/trabajos/limpieza-agua-a-presion-techo-nave-benidorm/">høytrykksspyling av tak i en industrihall i Benidorm</a>. Jobben fjernet fukt, mugg og gammelt belegg i et område der vanlige rengjøringsmetoder ikke strakk til. Vi velger teknikk etter overflate og type smuss for et kontrollert resultat.</p>`,
+      `<h2>Enkeltoppdrag og fast vedlikehold</h2>
+      <p>Vi kan ta for oss en enkelt sone eller sette opp en fast renholdsplan for bygg med høy trafikk. Hvert forslag bygger på det reelle behovet: areal, materiale, tilkomst og når områdene er ledige. Vi dekker Benidorm fra basen vår i La Nucía og jobber langs hele Costa Blanca.</p>`,
+    ],
+    cta: "Be om tilbud på industrirengjøring",
+    worksTitle: "Oppdrag innen industrirengjøring i Benidorm",
+    related: `<p>Se hele utvalget vårt innen <a href="${p}/servicios/limpieza-industrial/">industrirengjøring</a>. For fasader og store glassflater tilbyr vi <a href="${p}/limpieza-cristales-benidorm/">vinduspuss i Benidorm</a>, og vi utfører også <a href="${p}/pulido-suelos-benidorm/">gulvpolering i Benidorm</a>.</p>`,
+    faqTitle: "Ofte stilte spørsmål om industrirengjøring i Benidorm",
+    faqs: [
+      {
+        question: "Hva slags industrirengjøring utfører dere i Benidorm?",
+        answer:
+          "Vi har utført teknisk rengjøring i hoteller og industrihaller i Benidorm, blant annet dyprens av vinyltepper og høytrykksspyling av industritak. Metoden tilpasses materialet og tilstanden på hver overflate.",
+      },
+      {
+        question: "Kan dere jobbe på et hotell som holder åpent?",
+        answer:
+          "Vi planlegger jobben sammen med hotellledelsen i etapper, slik at ulempen for gjester og ansatte blir minst mulig. Omfang og tidsplan avtales for hvert oppdrag.",
+      },
+      {
+        question: "Hvordan lages tilbudet?",
+        answer:
+          "Vi trenger informasjon om areal, materiale, tilstand og tilkomst. Ut fra dette foreslår vi fremgangsmåte og setter opp et tilbud tilpasset jobben.",
+      },
+    ],
+  },
+} satisfies Record<LocalizedLanguage, Record<string, unknown>>)[lang];
 ---
 
 <MainLayout title={t.title} description={t.description} ogImage={heroImageMeta?.src}>

@@ -1,4 +1,7 @@
 import { config, collection, fields } from '@keystatic/core'
+import { defaultLang, getLocaleConfig } from './src/i18n/locales'
+
+const defaultTrabajosCollection = getLocaleConfig(defaultLang).trabajosCollection;
 
 export default config({
   storage: { kind: 'local' },
@@ -7,7 +10,7 @@ export default config({
     trabajos: collection({
       label: 'Trabajos realizados',
       slugField: 'slug',
-      path: 'src/content/trabajos/*',
+      path: `src/content/${defaultTrabajosCollection}/*`,
       format: { contentField: 'body' },
       schema: {
         slug: fields.text({

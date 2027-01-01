@@ -1,4 +1,5 @@
 import { defineCollection, z } from "astro:content";
+import { localeList, type ServicesCollection, type TrabajosCollection } from "./i18n/locales";
 
 const servicesSchema = z.object({
   order: z.number().optional(),
@@ -50,11 +51,13 @@ const trabajosSchema = z.object({
 const makeServices = () => defineCollection({ type: "content", schema: servicesSchema });
 const makeTrabajo  = () => defineCollection({ type: "content", schema: trabajosSchema });
 
-export const collections = {
-  services:    makeServices(),
-  "services-en": makeServices(),
-  "services-ru": makeServices(),
-  trabajos:    makeTrabajo(),
-  "trabajos-en": makeTrabajo(),
-  "trabajos-ru": makeTrabajo(),
-};
+type CollectionsMap = Record<ServicesCollection, ReturnType<typeof makeServices>> &
+  Record<TrabajosCollection, ReturnType<typeof makeTrabajo>>;
+
+const generated = {} as CollectionsMap;
+for (const locale of localeList) {
+  generated[locale.servicesCollection] = makeServices();
+  generated[locale.trabajosCollection] = makeTrabajo();
+}
+
+export const collections = generated;

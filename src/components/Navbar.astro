@@ -5,6 +5,7 @@ import InstagramIcon from '../icons/InstagramIcon.svg';
 import LangSelector from './LangSelector.astro';
 import { getCollection } from 'astro:content';
 import { defaultLang, useTranslations, type Language } from '../i18n/ui';
+import { getLocaleConfig, getUrlPrefix } from '../i18n/locales';
 
 interface Props {
   siteMap: SiteMap
@@ -15,8 +16,8 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '')
 const lang = (Astro.currentLocale ?? defaultLang) as Language;
 const t = useTranslations(lang);
 
-const collectionName = lang === 'ru' ? 'services-ru' : lang === 'en' ? 'services-en' : 'services';
-const urlPrefix = lang === defaultLang ? '' : `/${lang}`;
+const collectionName = getLocaleConfig(lang).servicesCollection;
+const urlPrefix = getUrlPrefix(lang);
 
 const servicesCollection = (await getCollection(collectionName))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));

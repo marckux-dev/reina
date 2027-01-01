@@ -5,25 +5,25 @@ import HeroSlider from '../../components/HeroSlider.astro';
 import Card from '../../components/Card.astro';
 import ContactButton from '../../components/ContactButton.astro';
 import { getCollection } from 'astro:content';
-import { homeFaqsEn, homeFaqsRu } from '../../data/homeFaqs.ts';
+import { homeFaqsByLang } from '../../data/homeFaqs.ts';
 import FaqService from '../../components/FaqService.astro';
 import Testimonials from '../../components/Testimonials.astro';
 import { Image } from 'astro:assets';
 import { localLandings } from '../../data/localLandings';
+import { localizedStaticPaths, getLocaleConfig, type LocalizedLanguage } from '../../i18n/locales';
 import pulidoBenidormImage from '../../assets/images/suelo-marmol-efecto-espejo-chalet-benidorm.webp';
 import pulidoAlteaImage from '../../assets/images/pulido-suelo-marmol-altea/coverImage/src.jpg';
 import cristalesBenidormImage from '../../assets/images/fachada-hotel-limpieza-cristales.webp';
 import industrialBenidormImage from '../../assets/images/techo-despues-limpieza-presion-benidorm.webp';
 
-export const getStaticPaths = (() => [
-  { params: { lang: 'en' } },
-  { params: { lang: 'ru' } },
-]) satisfies GetStaticPaths;
+export function getStaticPaths() {
+  return localizedStaticPaths;
+}
 
-const { lang } = Astro.params as { lang: 'en' | 'ru' };
-const homeFaqs = lang === 'ru' ? homeFaqsRu : homeFaqsEn;
+const { lang } = Astro.params as { lang: LocalizedLanguage };
+const homeFaqs = homeFaqsByLang[lang];
 
-const t = {
+const t = ({
   en: {
     metaTitle: 'Industrial Cleaning & Floor Treatment in Alicante',
     metaDesc: 'Industrial cleaning, floor polishing and surface treatments in Alicante and Costa Blanca. Over 30 years of experience. Free quote.',
@@ -42,6 +42,13 @@ const t = {
     zonesTitle: 'Services by area',
     zonesIntro: 'See how we work in Benidorm and Altea, with real examples of each service.',
     zonesMore: 'See the service in this area →',
+    heroAlts: [
+      'Clean solar panels outdoors',
+      'Outdoor stone path with a glossy finish beside a garden',
+      'Polished, shiny marble floor in an entrance hall',
+      'Polished concrete floor in a car park',
+      'Glass façade of a building seen from below',
+    ],
   },
   ru: {
     metaTitle: 'Промышленная уборка и обработка полов в Аликанте',
@@ -61,29 +68,129 @@ const t = {
     zonesTitle: 'Услуги по районам',
     zonesIntro: 'Узнайте, как мы работаем в Бенидорме и Альтее, на реальных примерах каждой услуги.',
     zonesMore: 'Смотреть услугу в этом районе →',
+    heroAlts: [
+      'Чистые солнечные панели под открытым небом',
+      'Садовая каменная дорожка с блестящей поверхностью',
+      'Полированный блестящий мраморный пол в холле',
+      'Полированный бетонный пол в гараже',
+      'Стеклянный фасад здания, вид снизу',
+    ],
   },
-}[lang];
+  nl: {
+    metaTitle: 'Industriële reiniging & vloerbehandeling in Alicante',
+    metaDesc: 'Industriële reiniging, vloeren polijsten en oppervlaktebehandelingen in Alicante en aan de Costa Blanca. Ruim 30 jaar ervaring. Gratis offerte.',
+    h1a: 'Professionele industriële reiniging,',
+    h1b: 'polijsten en oppervlakte\u00ADbehandelingen',
+    hero: 'Specialisten in reiniging, integraal onderhoud en uiteenlopende specialistische behandelingen voor elk type oppervlak.',
+    welcome: 'Welkom bij Reina Multiservicios Costablanca',
+    tagline: 'Vakmensen in Alicante met ruim 30 jaar ervaring. Professionele oplossingen voor reiniging, onderhoud, polijsten, kristalliseren en specifieke behandelingen op elk oppervlak.',
+    cta: 'Neem contact op',
+    quote: 'Offerte aanvragen',
+    p1: 'Onze ervaring en betrouwbaarheid maken ons tot een toonaangevend bedrijf aan de Costa Blanca.',
+    p2: 'Dankzij onze jarenlange ervaring in de sector leveren wij bij iedere opdracht kwaliteit en betrokkenheid. Wij beschikken over een team van vakbekwame medewerkers dat elke klantvraag doeltreffend en verantwoord aanpakt. We werken met gespecialiseerde machines en specifieke producten voor elke toepassing en hanteren de geldende veiligheidsnormen voor ieder werkproces. Wij werken voor hotels, appartementencomplexen en VvE\'s, bedrijven, particulieren en andere organisaties in de publieke en private sector.',
+    p3: 'Wij zijn gevestigd in La Nucia (Alicante), vlak bij toeristische plaatsen als Benidorm, Altea en Calp. Wij werken aan de hele Costa Blanca, in de regio Valencia, in heel Spanje en internationaal.',
+    p4: 'Met ruim 30 jaar ervaring worden wij gesteund door het vertrouwen van onze klanten en onze inzet voor de hoogste kwaliteitsnormen.',
+    ourServices: 'Onze diensten',
+    zonesTitle: 'Diensten per regio',
+    zonesIntro: 'Bekijk hoe wij werken in Benidorm en Altea, met echte voorbeelden van elke dienst.',
+    zonesMore: 'Bekijk deze dienst in de regio →',
+    heroCompact: true,
+    heroAlts: [
+      'Schone zonnepanelen in de buitenlucht',
+      'Stenen tuinpad met glanzende afwerking',
+      'Gepolijste, glanzende marmeren vloer in een entreehal',
+      'Gepolijste betonnen vloer in een parkeergarage',
+      'Glazen gevel van een gebouw gezien vanaf de grond',
+    ],
+  },
+  de: {
+    metaTitle: 'Industriereinigung & Bodenbehandlung in Alicante',
+    metaDesc: 'Industriereinigung, Bodenpolieren und Oberflächenbehandlungen in Alicante und an der Costa Blanca. Über 30 Jahre Erfahrung. Kostenloses Angebot.',
+    h1a: 'Professionelle Industrie\u00ADreinigung,',
+    h1b: 'Polieren und Oberflächen\u00ADbehandlungen',
+    hero: 'Experten für Reinigung, umfassende Instandhaltung und ein breites Spektrum spezialisierter Behandlungen für alle Oberflächenarten.',
+    welcome: 'Willkommen bei Reina Multiservicios Costablanca',
+    tagline: 'Fachbetrieb in Alicante mit über 30 Jahren Erfahrung. Professionelle Lösungen für Reinigung, Pflege, Polieren, Kristallisation und Spezialbehandlungen auf allen Oberflächen.',
+    cta: 'Kontakt aufnehmen',
+    quote: 'Angebot anfordern',
+    p1: 'Unsere Erfahrung und Zuverlässigkeit machen uns zu einem führenden Fachbetrieb an der Costa Blanca.',
+    p2: 'Durch unsere langjährige Erfahrung in der Branche bieten wir bei jedem Auftrag höchste Qualität und Engagement. Wir verfügen über ein geschultes Fachteam, das die Anforderungen jedes Kunden effizient und verantwortungsvoll erfüllt. Wir setzen Spezialmaschinen und gezielt abgestimmte Produkte ein und beachten für jeden Arbeitsprozess die geltenden Sicherheitsvorschriften. Wir betreuen Hotels, Eigentümergemeinschaften, Unternehmen, Privatkunden sowie weitere Einrichtungen des öffentlichen und privaten Sektors.',
+    p3: 'Unser Sitz befindet sich in La Nucia (Alicante), nahe bekannter Küstenorte wie Benidorm, Altea und Calp. Wir sind an der gesamten Costa Blanca, in der Region Valencia, spanienweit sowie international tätig.',
+    p4: 'Mehr als 30 Jahre Erfahrung werden durch das Vertrauen unserer Kunden und unseren Anspruch an höchste Qualitätsstandards bestätigt.',
+    ourServices: 'Unsere Leistungen',
+    zonesTitle: 'Leistungen nach Region',
+    zonesIntro: 'Erfahren Sie anhand realer Beispiele, wie wir in Benidorm und Altea arbeiten.',
+    zonesMore: 'Leistung in dieser Region ansehen →',
+    heroCompact: true,
+    heroAlts: [
+      'Saubere Solarmodule im Außenbereich',
+      'Natursteinweg im Garten mit glänzender Oberfläche',
+      'Polierter, glänzender Marmorboden in einem Eingangsbereich',
+      'Polierter Betonboden in einer Garage',
+      'Glasfassade eines Gebäudes von unten gesehen',
+    ],
+  },
+  no: {
+    metaTitle: 'Industrirengjøring og gulvbehandling i Alicante',
+    metaDesc: 'Industrirengjøring, gulvpolering og overflatebehandling i Alicante og på Costa Blanca. Over 30 års erfaring. Gratis og uforpliktende tilbud.',
+    h1a: 'Profesjonell industri\u00ADrengjøring,',
+    h1b: 'polering og overflate\u00ADbehandling',
+    hero: 'Eksperter på rengjøring, helhetlig vedlikehold og spesialbehandlinger for alle typer overflater.',
+    welcome: 'Velkommen til Reina Multiservicios Costablanca',
+    tagline: 'Fagfolk i Alicante med over 30 års erfaring. Profesjonelle løsninger innen rengjøring, vedlikehold, polering, krystallisering og spesialbehandlinger for alle overflater.',
+    cta: 'Kontakt oss',
+    quote: 'Be om tilbud',
+    p1: 'Erfaring og pålitelighet har gjort oss til en ledende aktør på Costa Blanca.',
+    p2: 'Med solid bransjeerfaring leverer vi kvalitet og grundighet i hvert eneste oppdrag. Vi har et dyktig fagteam som møter behovene til hver kunde effektivt og ansvarlig. Vi bruker spesialmaskiner og målrettede produkter til hvert oppdrag, og følger gjeldende sikkerhetskrav i hver arbeidsprosess. Vi betjener hoteller, sameier og borettslag, bedrifter, privatkunder og andre offentlige og private aktører.',
+    p3: 'Vi holder til i La Nucia (Alicante), tett på kystbyer som Benidorm, Altea og Calp. Vi dekker hele Costa Blanca, Valencia-regionen, resten av Spania og internasjonale oppdrag.',
+    p4: 'Over 30 års erfaring bekreftes av kundenes tillit og vårt fokus på høyeste kvalitetsstandard.',
+    ourServices: 'Våre tjenester',
+    zonesTitle: 'Tjenester per område',
+    zonesIntro: 'Se hvordan vi jobber i Benidorm og Altea, med ekte eksempler fra hver tjeneste.',
+    zonesMore: 'Se tjenesten i dette området →',
+    heroCompact: true,
+    heroAlts: [
+      'Rene solcellepaneler utendørs',
+      'Utendørs steinsti med blank overflate ved en hage',
+      'Polert, blankt marmorgulv i en inngangshall',
+      'Polert betonggulv i et garasjeanlegg',
+      'Glassfasade på en bygning sett nedenfra',
+    ],
+  },
+} satisfies Record<LocalizedLanguage, Record<string, unknown>>)[lang];
 
 const zoneCards = {
   'pulido-suelos-benidorm': {
     image: pulidoBenidormImage,
     en: { city: 'Benidorm', description: 'Marble and terrazzo in hotels, apartment blocks and homes.', alt: 'Mirror-finish polished marble floor in a villa in Benidorm' },
     ru: { city: 'Бенидорм', description: 'Мрамор и терраццо в отелях, жилых комплексах и домах.', alt: 'Отполированный до зеркального блеска мраморный пол в вилле в Бенидорме' },
+    nl: { city: 'Benidorm', description: 'Marmer en terrazzo in hotels, complexen en woningen.', alt: 'Spiegelglad gepolijste marmeren vloer in een villa in Benidorm' },
+    de: { city: 'Benidorm', description: 'Marmor und Terrazzo in Hotels, Anlagen und Häusern.', alt: 'Auf Spiegelglanz polierter Marmorboden in einer Villa in Benidorm' },
+    no: { city: 'Benidorm', description: 'Marmor og terrazzo i hoteller, sameier og boliger.', alt: 'Speilblankt polert marmorgulv i en villa i Benidorm' },
   },
   'pulido-suelos-altea': {
     image: pulidoAlteaImage,
     en: { city: 'Altea', description: 'Restoration of marble, travertine and natural stone.', alt: 'Travertine marble floor restored in the old town of Altea' },
     ru: { city: 'Альтея', description: 'Реставрация мрамора, травертина и натурального камня.', alt: 'Отреставрированный пол из травертина в старом городе Альтеи' },
+    nl: { city: 'Altea', description: 'Restauratie van marmer, travertijn en natuursteen.', alt: 'Gerestaureerde travertijnvloer in de oude binnenstad van Altea' },
+    de: { city: 'Altea', description: 'Restaurierung von Marmor, Travertin und Naturstein.', alt: 'Restaurierter Travertin-Marmorboden in der Altstadt von Altea' },
+    no: { city: 'Altea', description: 'Restaurering av marmor, travertin og naturstein.', alt: 'Restaurert travertingulv i gamlebyen i Altea' },
   },
   'limpieza-cristales-benidorm': {
     image: cristalesBenidormImage,
     en: { city: 'Benidorm', description: 'Hotel façades and hard-to-reach glazing.', alt: 'Glass façade of a hotel in Benidorm after cleaning' },
     ru: { city: 'Бенидорм', description: 'Фасады отелей и труднодоступное остекление.', alt: 'Стеклянный фасад отеля в Бенидорме после мойки' },
+    nl: { city: 'Benidorm', description: 'Hotelgevels en moeilijk bereikbare glaspartijen.', alt: 'Glazen gevel van een hotel in Benidorm na reiniging' },
+    de: { city: 'Benidorm', description: 'Hotelfassaden und schwer zugängliche Glasflächen.', alt: 'Glasfassade eines Hotels in Benidorm nach der Reinigung' },
+    no: { city: 'Benidorm', description: 'Hotellfasader og vanskelig tilgjengelig glass.', alt: 'Glassfasade på et hotell i Benidorm etter rengjøring' },
   },
   'limpieza-industrial-benidorm': {
     image: industrialBenidormImage,
     en: { city: 'Benidorm', description: 'Technical cleaning of hotels and warehouses.', alt: 'Warehouse ceiling in Benidorm after pressure washing' },
     ru: { city: 'Бенидорм', description: 'Техническая уборка отелей и складов.', alt: 'Потолок склада в Бенидорме после мойки под давлением' },
+    nl: { city: 'Benidorm', description: 'Technische reiniging van hotels en bedrijfshallen.', alt: 'Plafond van een bedrijfshal in Benidorm na hogedrukreiniging' },
+    de: { city: 'Benidorm', description: 'Technische Reinigung von Hotels und Hallen.', alt: 'Decke einer Industriehalle in Benidorm nach der Hochdruckreinigung' },
+    no: { city: 'Benidorm', description: 'Teknisk rengjøring av hoteller og industrihaller.', alt: 'Tak i en industrihall i Benidorm etter høytrykksspyling' },
   },
 } as const;
 const localServices = localLandings.map(l => {
@@ -91,7 +198,7 @@ const localServices = localLandings.map(l => {
   return { href: `/${lang}/${l.slug}/`, title: l.label[lang], image: card.image, ...card[lang] };
 });
 
-const collectionName = lang === 'ru' ? 'services-ru' : 'services-en';
+const collectionName = getLocaleConfig(lang).servicesCollection;
 const services = (await getCollection(collectionName))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
@@ -101,17 +208,22 @@ const services = (await getCollection(collectionName))
   <header class="relative h-[90vh] overflow-hidden">
     <HeroSlider
       images={[
-        { src: "paneles-solares-limpieza-industrial.webp", alt: lang === 'ru' ? 'Чистые солнечные панели под открытым небом' : 'Clean solar panels outdoors' },
-        { src: "tratamiento-suelo-exterior-alicante.webp", alt: lang === 'ru' ? 'Садовая каменная дорожка с блестящей поверхностью' : 'Outdoor stone path with a glossy finish beside a garden' },
-        { src: "suelo-marmol-pulido-recibidor-lujo.webp", alt: lang === 'ru' ? 'Полированный блестящий мраморный пол в холле' : 'Polished, shiny marble floor in an entrance hall' },
-        { src: "suelo-hormigon-pulido-garaje-alicante.webp", alt: lang === 'ru' ? 'Полированный бетонный пол в гараже' : 'Polished concrete floor in a car park' },
-        { src: "limpieza-cristales-edificio-altura.webp", alt: lang === 'ru' ? 'Стеклянный фасад здания, вид снизу' : 'Glass façade of a building seen from below' },
+        { src: "paneles-solares-limpieza-industrial.webp", alt: t.heroAlts[0] },
+        { src: "tratamiento-suelo-exterior-alicante.webp", alt: t.heroAlts[1] },
+        { src: "suelo-marmol-pulido-recibidor-lujo.webp", alt: t.heroAlts[2] },
+        { src: "suelo-hormigon-pulido-garaje-alicante.webp", alt: t.heroAlts[3] },
+        { src: "limpieza-cristales-edificio-altura.webp", alt: t.heroAlts[4] },
       ]}
       interval={6000}
     />
     <div class="absolute z-1 inset-0 bg-linear-to-t from-black/80 via-black/50 to-transparent"></div>
     <div class="absolute inset-0 z-10 flex flex-col items-center justify-center h-full text-center text-neutral-content px-4">
-      <h1 class="fade-up text-4xl md:text-6xl font-bold drop-shadow-lg mb-4">
+      <h1 class:list={[
+        "fade-up font-bold drop-shadow-lg mb-4",
+        t.heroCompact
+          ? "text-[1.75rem] leading-tight sm:text-4xl md:text-6xl max-w-full break-words hyphens-manual"
+          : "text-4xl md:text-6xl",
+      ]}>
         <span>{t.h1a}</span> <br/> <span>{t.h1b}</span>
       </h1>
       <p class="fade-up-delay text-lg md:text-2xl max-w-2xl font-semibold text-gray-200 leading-relaxed">
@@ -181,7 +293,7 @@ const services = (await getCollection(collectionName))
       </div>
     </section>
 
-    <Testimonials lang={lang as 'en' | 'ru'} />
+    <Testimonials lang={lang} />
 
     <FaqService faqs={homeFaqs} />
   </main>

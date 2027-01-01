@@ -1,12 +1,13 @@
 ---
 import { googleReviewsUrl, testimonials } from '../data/testimonials';
+import { defaultLang, type Language } from '../i18n/locales';
 
 interface Props {
-  lang?: 'es' | 'en' | 'ru';
+  lang?: Language;
 }
 
-const { lang = 'es' } = Astro.props;
-const copy = {
+const { lang = defaultLang } = Astro.props;
+const copyMap = {
   es: {
     eyebrow: 'Opiniones de clientes',
     title: 'Lo que dicen de nuestro trabajo',
@@ -40,7 +41,51 @@ const copy = {
     noticeLink: 'Подробнее (на испанском)',
     all: 'Все отзывы в Google Картах',
   },
-}[lang];
+  nl: {
+    eyebrow: 'Klantervaringen',
+    title: 'Wat klanten over ons werk zeggen',
+    emptyTitle: 'Lees onze beoordelingen op Google',
+    intro: 'Lees de ervaringen van klanten die voor Reina Multiservicios Costablanca hebben gekozen.',
+    source: 'Google-beoordeling',
+    ratingOfFive: 'van de 5 sterren',
+    notice: 'Wij garanderen dat deze beoordelingen afkomstig zijn van echte klanten.',
+    noticeLink: 'Meer informatie (in het Spaans)',
+    all: 'Alle beoordelingen bekijken op Google Maps',
+  },
+  de: {
+    eyebrow: 'Kundenstimmen',
+    title: 'Was unsere Kunden über uns sagen',
+    emptyTitle: 'Lesen Sie unsere Bewertungen auf Google',
+    intro: 'Erfahren Sie, wie Kunden unsere Arbeit bei Reina Multiservicios Costablanca bewerten.',
+    source: 'Google-Bewertung',
+    ratingOfFive: 'von 5 Sternen',
+    notice: 'Wir garantieren, dass diese Bewertungen von echten Kunden stammen.',
+    noticeLink: 'Mehr Informationen (auf Spanisch)',
+    all: 'Alle Bewertungen auf Google Maps ansehen',
+  },
+  no: {
+    eyebrow: 'Kundeomtaler',
+    title: 'Hva kundene sier om arbeidet vårt',
+    emptyTitle: 'Les anmeldelsene våre på Google',
+    intro: 'Se hva kundene som har valgt Reina Multiservicios Costablanca sier om oss.',
+    source: 'Anmeldelse på Google',
+    ratingOfFive: 'av 5 stjerner',
+    notice: 'Vi garanterer at disse anmeldelsene kommer fra ekte kunder.',
+    noticeLink: 'Mer informasjon (på spansk)',
+    all: 'Se alle anmeldelser på Google Maps',
+  },
+} satisfies Record<Language, {
+  eyebrow: string;
+  title: string;
+  emptyTitle: string;
+  intro: string;
+  source: string;
+  ratingOfFive: string;
+  notice: string;
+  noticeLink: string;
+  all: string;
+}>;
+const copy = copyMap[lang];
 ---
 
 <section class="bg-base-200 rounded-2xl px-6 py-12 mb-8" aria-labelledby="testimonials-title">

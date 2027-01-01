@@ -6,13 +6,13 @@ import Breadcrumb from "../../components/Breadcrumb.astro";
 import TrabajosCiudad from "../../components/TrabajosCiudad.astro";
 import FaqService from "../../components/FaqService.astro";
 import ContactButton from "../../components/ContactButton.astro";
+import { localizedStaticPaths, type LocalizedLanguage } from "../../i18n/locales";
 
-export const getStaticPaths = (() => [
-  { params: { lang: "en" } },
-  { params: { lang: "ru" } },
-]) satisfies GetStaticPaths;
+export function getStaticPaths() {
+  return localizedStaticPaths;
+}
 
-const lang = Astro.params.lang as "en" | "ru";
+const lang = Astro.params.lang as LocalizedLanguage;
 const p = `/${lang}`;
 const siteUrl = "https://reinamultiservicios.es";
 const pageUrl = `${siteUrl}${p}/limpieza-cristales-benidorm/`;
@@ -24,7 +24,7 @@ const imagesMap = import.meta.glob<ImageMetadata>(
 );
 const heroImageMeta = imagesMap[`../../assets/images/${heroImage}`];
 
-const t = {
+const t = ({
   en: {
     title: "Window Cleaning in Benidorm | Façades and Hotels",
     description:
@@ -105,7 +105,127 @@ const t = {
       },
     ],
   },
-}[lang];
+  nl: {
+    title: "Glasbewassing in Benidorm | Gevels en hotels",
+    description:
+      "Professionele glasbewassing in Benidorm voor hotels en gebouwen: glazen gevels, moeilijk bereikbare zones en periodiek onderhoud. Vrijblijvende offerte.",
+    h1: "Glasbewassing in Benidorm",
+    subtitle:
+      "Hotelgevels, grote glaspartijen en moeilijk bereikbare zones met het juiste materieel voor elk gebouw.",
+    serviceType: "Glasbewassing",
+    crumbs: { home: "Home", services: "Diensten", parent: "Glasbewassing" },
+    body: [
+      `<p>Wij verzorgen <strong>glasbewassing in Benidorm</strong> voor hotels en gebouwen met grote glasoppervlakken. Gevels, glazen afscheidingen en moeilijk bereikbare binnenzones vragen om een andere aanpak dan een gewoon raam: wij bekijken de bereikbaarheid, kiezen de juiste machines en stemmen de werkzaamheden af op het gebruik van het gebouw.</p>`,
+      `<h2>Glazen gevels en hotels</h2>
+      <p>Op de <a href="${p}/trabajos/limpieza-cristales-fachada-hotel-benidorm/">gevel van Hotel Flamingo Oasis in Benidorm</a> hebben wij grote glaspanelen, lichtstraten en panoramische zones gereinigd vanaf een hoogwerker. Door een strakke planning konden alle oppervlakken worden behandeld zonder de bedrijfsvoering van het hotel te onderbreken. Voor panden die continu in gebruik zijn, kunnen wij ook periodieke reiniging inplannen met extra aandacht voor snel vervuilende zones.</p>`,
+      `<h2>Glas op hoogte en moeilijk bereikbare ruimtes</h2>
+      <p>Sommige binnenglaspartijen zijn niet bereikbaar met een gewone hoogwerker. Bij het <a href="${p}/trabajos/limpiezas-en-altura-alicante/">Grand Hotel Luxor Terra Mítica</a> hebben wij een spinhoogwerker ingezet om bij het glas in de lobby en andere lastige zones te komen. Afhankelijk van de ruimte werken wij ook met knikarmhoogwerkers of schaarliften.</p>`,
+      `<h2>Een aanpak op maat per gebouw</h2>
+      <p>De omvang van het glas, de ligging en de toegankelijkheid voor machines bepalen hoe wij elke opdracht uitvoeren. Wij werken met professioneel materieel en, waar passend, met osmosewater om kalkvlekken te voorkomen. Wij voeren zowel eenmalige opdrachten als periodiek onderhoud uit in Benidorm en omliggende plaatsen aan de Costa Blanca.</p>`,
+    ],
+    cta: "Offerte voor glasbewassing aanvragen",
+    worksTitle: "Uitgevoerde glasbewassing in Benidorm",
+    related: `<p>Bekijk onze algemene dienst <a href="${p}/servicios/limpieza-cristales/">glasbewassing</a> of lees meer over <a href="${p}/servicios/trabajos-altura/">werken op hoogte</a>. Wilt u ook andere oppervlakken laten onderhouden? Wij verzorgen ook <a href="${p}/limpieza-industrial-benidorm/">industriële reiniging in Benidorm</a>.</p>`,
+    faqTitle: "Veelgestelde vragen over glasbewassing in Benidorm",
+    faqs: [
+      {
+        question: "Reinigt u glazen gevels van hotels in Benidorm?",
+        answer:
+          "Ja. Wij hebben gewerkt aan gevels, lichtstraten en panoramische zones van hotels in Benidorm. Wij beoordelen de bereikbaarheid en plannen het werk zo dat het gebruik van het gebouw zo min mogelijk wordt verstoord.",
+      },
+      {
+        question: "Komt u ook bij glas op hoogte of in lastige binnenruimtes?",
+        answer:
+          "Wij beschikken over hoogwerkers en een spinhoogwerker voor moeilijk bereikbare zones zoals gevels en atria. Het materieel kiezen wij na inspectie van de situatie ter plaatse.",
+      },
+      {
+        question: "Biedt u ook periodieke glasbewassing aan?",
+        answer:
+          "Ja. Wij kunnen een onderhoudsschema voor glas en gevels opstellen op basis van het gebruik van het gebouw en de gewenste frequentie.",
+      },
+    ],
+  },
+  de: {
+    title: "Glasreinigung in Benidorm | Fassaden und Hotels",
+    description:
+      "Professionelle Glasreinigung in Benidorm für Hotels und Gebäude: Glasfassaden, schwer zugängliche Bereiche und regelmäßige Pflege. Kostenloses Angebot.",
+    h1: "Glasreinigung in Benidorm",
+    subtitle:
+      "Hotelfassaden, große Glasflächen und schwer zugängliche Bereiche mit der passenden Technik für jedes Gebäude.",
+    serviceType: "Glasreinigung",
+    crumbs: { home: "Startseite", services: "Leistungen", parent: "Glasreinigung" },
+    body: [
+      `<p>Wir übernehmen die <strong>Glasreinigung in Benidorm</strong> für Hotels und Gebäude mit großen Glasflächen. Fassaden, Glasabschlüsse und schwer zugängliche Innenbereiche erfordern eine andere Vorgehensweise als normale Fenster: Wir prüfen die Zugänge, wählen die geeignete Technik und stimmen den Einsatz auf den laufenden Betrieb ab.</p>`,
+      `<h2>Glasfassaden und Hotels</h2>
+      <p>An der <a href="${p}/trabajos/limpieza-cristales-fachada-hotel-benidorm/">Fassade des Hotel Flamingo Oasis in Benidorm</a> haben wir große Glasfelder, Oberlichter und Panoramabereiche mit einer Hubarbeitsbühne gereinigt. Eine präzise Planung ermöglichte die Bearbeitung aller Flächen, ohne den Hotelbetrieb zu stören. Für dauerhaft genutzte Gebäude richten wir auf Wunsch auch regelmäßige Reinigungsintervalle mit Fokus auf stark beanspruchte Zonen ein.</p>`,
+      `<h2>Höhenglas und schwer zugängliche Bereiche</h2>
+      <p>Manche Innenverglasungen sind mit einer herkömmlichen Arbeitsbühne nicht erreichbar. Im <a href="${p}/trabajos/limpiezas-en-altura-alicante/">Grand Hotel Luxor Terra Mítica</a> kam unsere Spinnenarbeitsbühne zum Einsatz, um die Glasflächen in der Lobby und anderen anspruchsvollen Zonen zu reinigen. Je nach Gegebenheit setzen wir auch Gelenkarm- oder Scherenarbeitsbühnen ein.</p>`,
+      `<h2>Passgenauer Service für jedes Gebäude</h2>
+      <p>Flächengröße, Lage und Zufahrtsmöglichkeiten für Maschinen bestimmen unsere Herangehensweise. Wir arbeiten mit Profiausrüstung und, wo sinnvoll, mit Osmosewasser, um Kalkränder zu vermeiden. Wir übernehmen sowohl Einzeleinsätze als auch regelmäßige Unterhaltspflege in Benidorm und an der umliegenden Costa Blanca.</p>`,
+    ],
+    cta: "Angebot für Glasreinigung anfordern",
+    worksTitle: "Abgeschlossene Glasreinigungen in Benidorm",
+    related: `<p>Entdecken Sie unsere allgemeine Leistung <a href="${p}/servicios/limpieza-cristales/">Glasreinigung</a> oder informieren Sie sich über <a href="${p}/servicios/trabajos-altura/">Höhenarbeiten</a>. Wenn auch andere Oberflächen im Gebäude gepflegt werden sollen, bieten wir <a href="${p}/limpieza-industrial-benidorm/">Industriereinigung in Benidorm</a> an.</p>`,
+    faqTitle: "Häufige Fragen zur Glasreinigung in Benidorm",
+    faqs: [
+      {
+        question: "Reinigen Sie Glasfassaden von Hotels in Benidorm?",
+        answer:
+          "Ja. Wir haben bereits Fassaden, Oberlichter und Panoramabereiche von Hotels in Benidorm gereinigt. Wir prüfen die Zugänglichkeit und organisieren die Arbeiten so, dass der Betrieb möglichst wenig gestört wird.",
+      },
+      {
+        question: "Erreichen Sie auch hochliegende oder schwer zugängliche Innenverglasungen?",
+        answer:
+          "Wir verfügen über Hubarbeitsbühnen und eine Spinnenarbeitsbühne für schwer erreichbare Bereiche wie Fassaden und Atrien. Das passende Gerät wählen wir nach einer Prüfung vor Ort.",
+      },
+      {
+        question: "Bieten Sie regelmäßige Glasreinigung an?",
+        answer:
+          "Ja. Wir können die Pflege von Verglasungen und Fassaden ganz nach Nutzung des Gebäudes und gewünschtem Intervall planen.",
+      },
+    ],
+  },
+  no: {
+    title: "Vinduspuss i Benidorm | Fasader og hoteller",
+    description:
+      "Profesjonell vinduspuss i Benidorm for hoteller og bygg: glassfasader, vanskelig tilgjengelige soner og fast vedlikehold. Gratis og uforpliktende tilbud.",
+    h1: "Vinduspuss i Benidorm",
+    subtitle:
+      "Hotellfasader, store glassflater og vanskelig tilgjengelige områder med utstyr tilpasset hvert bygg.",
+    serviceType: "Vinduspuss",
+    crumbs: { home: "Hjem", services: "Tjenester", parent: "Vinduspuss" },
+    body: [
+      `<p>Vi utfører <strong>vinduspuss i Benidorm</strong> for hoteller og bygninger med store glassflater. Fasader, glassfelt og vanskelig tilgjengelige inneområder krever et annet opplegg enn vanlige vinduer: vi vurderer tilkomsten, velger riktig utstyr og koordinerer jobben etter driften i bygget.</p>`,
+      `<h2>Glassfasader og hoteller</h2>
+      <p>På <a href="${p}/trabajos/limpieza-cristales-fachada-hotel-benidorm/">fasaden til Hotel Flamingo Oasis i Benidorm</a> vasket vi store glassfelt, takvinduer og panoramasoner fra lift. God planlegging gjorde at vi fikk tatt alle flater uten å forstyrre hotelldriften. For bygg som er i kontinuerlig bruk, kan vi også sette opp fast vinduspuss med ekstra fokus på områdene som blir raskest skitne.</p>`,
+      `<h2>Glass i høyden og krevende innendørsområder</h2>
+      <p>Enkelte innvendige glasspartier er umulige å nå med vanlig lift. På <a href="${p}/trabajos/limpiezas-en-altura-alicante/">Grand Hotel Luxor Terra Mítica</a> brukte vi en edderkopplift for å nå glasset i lobbyen og andre krevende soner. Avhengig av plassen bruker vi også knekkarm- eller sakselifter.</p>`,
+      `<h2>Tilpasset hvert enkelt bygg</h2>
+      <p>Størrelsen på glassflatene, plasseringen og muligheten for å komme til med maskiner avgjør hvordan vi løser oppdraget. Vi bruker proffutstyr og, der det passer, osmosevann for å unngå kalkmerker. Vi tar både enkeltoppdrag og faste vedlikeholdsavtaler i Benidorm og resten av området rundt.</p>`,
+    ],
+    cta: "Be om tilbud på vinduspuss",
+    worksTitle: "Utførte vinduspussoppdrag i Benidorm",
+    related: `<p>Se vår generelle tjeneste for <a href="${p}/servicios/limpieza-cristales/">vinduspuss</a> eller les om <a href="${p}/servicios/trabajos-altura/">arbeid i høyden</a>. Trenger du hjelp med andre overflater i bygget, utfører vi også <a href="${p}/limpieza-industrial-benidorm/">industrirengjøring i Benidorm</a>.</p>`,
+    faqTitle: "Ofte stilte spørsmål om vinduspuss i Benidorm",
+    faqs: [
+      {
+        question: "Vasker dere glassfasader på hoteller i Benidorm?",
+        answer:
+          "Ja. Vi har jobbet på fasader, takvinduer og panoramasoner på hoteller i Benidorm. Vi vurderer tilkomsten og legger opp jobben slik at den forstyrrer driften minst mulig.",
+      },
+      {
+        question: "Når dere glass i høyden eller vanskelige inneområder?",
+        answer:
+          "Vi har både lifter og en edderkopplift for vanskelig tilgjengelige steder som fasader og atrier. Vi velger utstyr etter å ha sett på forholdene på stedet.",
+      },
+      {
+        question: "Tilbyr dere fast vinduspuss?",
+        answer:
+          "Ja. Vi kan planlegge jevnlig vedlikehold av glass og fasader ut fra hvordan bygget brukes og hvor ofte dere ønsker rengjøring.",
+      },
+    ],
+  },
+} satisfies Record<LocalizedLanguage, Record<string, unknown>>)[lang];
 ---
 
 <MainLayout title={t.title} description={t.description} ogImage={heroImageMeta?.src}>

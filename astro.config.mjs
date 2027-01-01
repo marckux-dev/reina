@@ -11,9 +11,11 @@ import markdoc from '@astrojs/markdoc';
 import keystatic from '@keystatic/astro';
 import untranslatedRedirects from './src/integrations/untranslated-redirects.mjs';
 
+import { defaultLang, locales, getRedirectFallbacks } from './src/i18n/locales';
+
 const isDev = process.env.NODE_ENV !== 'production';
-const defaultLocale = 'es';
-const locales = ['es', 'en', 'ru'];
+const defaultLocale = defaultLang;
+const redirectFallbacks = getRedirectFallbacks();
 
 // https://astro.build/config
 export default defineConfig({
@@ -39,7 +41,7 @@ export default defineConfig({
       filter: p => !p.includes('/legal/') && !p.includes('/gracias') && !/\/404\/?$/.test(p),
     }),
     react(),
-    untranslatedRedirects({ defaultLocale, locales }),
+    untranslatedRedirects({ defaultLocale, locales, fallback: redirectFallbacks }),
     ...(isDev ? [keystatic()] : []),
   ],
 });

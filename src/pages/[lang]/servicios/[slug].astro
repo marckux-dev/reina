@@ -10,27 +10,39 @@ import FeaturesService from '../../../components/FeaturesService.astro';
 import Gallery from '../../../components/Gallery.astro';
 import ParallaxService from '../../../components/ParallaxService.astro';
 import FaqService from '../../../components/FaqService.astro';
+import {
+  defaultLang,
+  localizedLocales,
+  getLocaleConfig,
+  assertSameSlugs,
+  type LocalizedLanguage,
+} from '../../../i18n/locales';
 
 export const getStaticPaths = (async () => {
-  const [servicesEn, servicesRu] = await Promise.all([
-    getCollection('services-en'),
-    getCollection('services-ru'),
-  ]);
-  return [
-    ...servicesEn.map(entry => ({ params: { lang: 'en', slug: entry.slug }, props: { entry } })),
-    ...servicesRu.map(entry => ({ params: { lang: 'ru', slug: entry.slug }, props: { entry } })),
-  ];
+  const baseServices = await getCollection(getLocaleConfig(defaultLang).servicesCollection);
+  const baseSlugs = baseServices.map(s => s.slug);
+  const paths = [];
+  for (const locale of localizedLocales) {
+    const entries = await getCollection(locale.servicesCollection);
+    assertSameSlugs(locale.code, 'services', baseSlugs, entries.map(e => e.slug));
+    paths.push(...entries.map(entry => ({ params: { lang: locale.code, slug: entry.slug }, props: { entry } })));
+  }
+  return paths;
 }) satisfies GetStaticPaths;
 
-const { lang } = Astro.params as { lang: 'en' | 'ru' };
+const { lang } = Astro.params as { lang: LocalizedLanguage };
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const data = entry.data;
 
-const crumbs = {
-  en: { home: 'Home', services: 'Services' },
-  ru: { home: 'Главная', services: 'Услуги' },
-}[lang];
+const copy = ({
+  en: { home: 'Home', services: 'Services', relatedWorks: 'Related Works' },
+  ru: { home: 'Главная', services: 'Услуги', relatedWorks: 'Выполненные работы' },
+  nl: { home: 'Home', services: 'Diensten', relatedWorks: 'Gerelateerde projecten' },
+  de: { home: 'Startseite', services: 'Leistungen', relatedWorks: 'Passende Referenzen' },
+  no: { home: 'Hjem', services: 'Tjenester', relatedWorks: 'Utførte prosjekter' },
+} satisfies Record<LocalizedLanguage, { home: string; services: string; relatedWorks: string }>)[lang];
+const crumbs = copy;
 
 const siteUrl = 'https://reinamultiservicios.es';
 const pageUrl = `${siteUrl}/${lang}/servicios/${entry.slug}/`;
@@ -39,7 +51,7 @@ const imagesMap = import.meta.glob<ImageMetadata>('../../../assets/images/*.{png
 const headerImageSrc = typeof data.headerImage === 'string' ? data.headerImage : data.headerImage?.src;
 const headerImageMeta = headerImageSrc ? imagesMap[`../../../assets/images/${headerImageSrc}`] : undefined;
 
-const trabajosCollection = lang === 'ru' ? 'trabajos-ru' : 'trabajos-en';
+const trabajosCollection = getLocaleConfig(lang).trabajosCollection;
 const relatedTrabajos = (await getCollection(trabajosCollection))
   .filter(t => t.data.service === entry.slug)
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -103,7 +115,7 @@ function resolveCover(src: string): ImageMetadata | undefined {
     {relatedTrabajos.length > 0 && (
       <section class="container mx-auto px-4 py-10">
         <h2 class="text-2xl md:text-3xl font-bold text-center mb-6">
-          {lang === 'en' ? 'Related Works' : 'Выполненные работы'}
+          {copy.relatedWorks}
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {relatedTrabajos.map(trabajo => {

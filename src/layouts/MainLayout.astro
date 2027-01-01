@@ -5,7 +5,8 @@ import Footer from '../components/Footer.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import FloatingActions from '../components/FloatingActions.astro';
 import { siteMap, getLocalizedSiteMap } from '../data/siteMap';
-import { defaultLang, type Language, useTranslations } from '../i18n/ui';
+import { defaultLang, localeList, getLocaleConfig, getUrlPrefix, stripLocalePrefix, type Language } from '../i18n/locales';
+import { useTranslations } from '../i18n/ui';
 import LocalSEO from '../components/LocalSEO.astro';
 interface Props {
   title: string;
@@ -30,14 +31,18 @@ const brandSuffix = ' | Reina Multiservicios';
 const bareTitle = title.endsWith(brandSuffix) ? title.slice(0, -brandSuffix.length) : title;
 const fullTitle = keepBrand || bareTitle.length + brandSuffix.length <= 60 ? `${bareTitle}${brandSuffix}` : bareTitle;
 
-const basePath = Astro.url.pathname.replace(/^\/(en|ru)(?=\/|$)/, '') || '/';
+const currentLocaleConfig = getLocaleConfig(currentLang);
+const basePath = stripLocalePrefix(Astro.url.pathname);
 
 // Los botones flotantes no se muestran en contacto, gracias ni 404 (en cualquier idioma).
-const pathForFloats = Astro.url.pathname.replace(/\/$/, '').replace(/^\/(en|ru)(?=\/|$)/, '');
+const pathForFloats = stripLocalePrefix(Astro.url.pathname.replace(/\/$/, '')).replace(/\/$/, '');
 const hideFloatingActions = ['/contacto', '/gracias', '/404'].includes(pathForFloats);
-const hreflangEs = `${siteUrl}${basePath}`;
-const hreflangEn = `${siteUrl}/en${basePath}`;
-const hreflangRu = `${siteUrl}/ru${basePath}`;
+const hreflangLinks = localeList.map(locale => ({
+  hreflang: locale.hreflang,
+  href: `${siteUrl}${getUrlPrefix(locale.code)}${basePath}`,
+}));
+const defaultHreflang = `${siteUrl}${getUrlPrefix(defaultLang)}${basePath}`;
+const alternateOgLocales = localeList.filter(locale => locale.code !== currentLang);
 const ogImageUrl = ogImage ? `${siteUrl}${ogImage}` : `${siteUrl}/og-image.webp`;
 const metaDescription = description ?? t('meta.defaultDescription');
 
@@ -50,10 +55,10 @@ const metaDescription = description ?? t('meta.defaultDescription');
     <link rel="canonical" href={canonicalUrl}>
     {!monolingual && (
       <>
-        <link rel="alternate" hreflang="es" href={hreflangEs} />
-        <link rel="alternate" hreflang="en" href={hreflangEn} />
-        <link rel="alternate" hreflang="ru" href={hreflangRu} />
-        <link rel="alternate" hreflang="x-default" href={hreflangEs} />
+        {hreflangLinks.map(link => (
+          <link rel="alternate" hreflang={link.hreflang} href={link.href} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={defaultHreflang} />
       </>
     )}
 		<meta name="viewport" content="width=device-width" />
@@ -71,7 +76,7 @@ const metaDescription = description ?? t('meta.defaultDescription');
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Reina Multiservicios" />
-    <meta property="og:locale" content={currentLang === 'en' ? 'en_GB' : currentLang === 'ru' ? 'ru_RU' : 'es_ES'} />
+    <meta property="og:locale" content={currentLocaleConfig.ogLocale} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={metaDescription} />
@@ -81,8 +86,9 @@ const metaDescription = description ?? t('meta.defaultDescription');
     <meta property="og:image:alt" content={t('og.imageAlt')} />
     {!monolingual && (
       <>
-        <meta property="og:locale:alternate" content={currentLang === 'es' ? 'en_GB' : 'es_ES'} />
-        <meta property="og:locale:alternate" content={currentLang === 'ru' ? 'en_GB' : 'ru_RU'} />
+        {alternateOgLocales.map(locale => (
+          <meta property="og:locale:alternate" content={locale.ogLocale} />
+        ))}
       </>
     )}
 

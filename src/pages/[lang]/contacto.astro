@@ -5,16 +5,16 @@ import { company } from '../../data/company';
 import WhatsappIcon from '../../icons/WhatsappIcon.svg';
 import PhoneIcon from '../../icons/PhoneIcon.svg';
 import { useTranslations, type Language } from '../../i18n/ui';
+import { localizedStaticPaths, type LocalizedLanguage } from '../../i18n/locales';
 
-export const getStaticPaths = (() => [
-  { params: { lang: 'en' } },
-  { params: { lang: 'ru' } },
-]) satisfies GetStaticPaths;
+export function getStaticPaths() {
+  return localizedStaticPaths;
+}
 
-const { lang } = Astro.params as { lang: 'en' | 'ru' };
+const { lang } = Astro.params as { lang: LocalizedLanguage };
 const ui = useTranslations(lang as Language);
 
-const t = {
+const t = ({
   en: {
     metaTitle: 'Contact',
     metaDesc: 'Contact Reina Multiservicios to request a quote for industrial cleaning, floor polishing or surface treatments in Alicante and Costa Blanca.',
@@ -53,7 +53,67 @@ const t = {
     waBtn: 'Написать в WhatsApp',
     waText: 'Здравствуйте,%20хочу%20узнать%20о%20ваших%20услугах',
   },
-}[lang];
+  nl: {
+    metaTitle: 'Contact',
+    metaDesc: 'Neem contact op met Reina Multiservicios voor een vrijblijvende offerte voor industriële reiniging, vloeren polijsten of oppervlaktebehandeling in Alicante.',
+    h1: 'Neem contact op',
+    callTitle: 'Bel ons!',
+    callDesc: 'Wij beantwoorden graag uw vragen of maken direct een offerte op.',
+    formTitle: 'Vraag informatie of een vrijblijvende offerte aan',
+    name: 'Naam', namePlaceholder: 'Uw naam',
+    phone: 'Telefoon', phonePlaceholder: 'bijv. +31 6 12345678',
+    email: 'E-mail', emailPlaceholder: 'naam@email.com',
+    message: 'Bericht', messagePlaceholder: 'Vertel ons wat u nodig heeft of welke dienst uw interesse heeft',
+    privacy: 'Ik heb het',
+    privacyLink: 'privacybeleid',
+    privacySuffix: ' gelezen en ga hiermee akkoord',
+    send: 'Bericht verzenden',
+    waTitle: 'Liever WhatsApp?',
+    waDesc: 'Stuur ons een direct bericht — wij reageren zo snel mogelijk!',
+    waBtn: 'Stuur een WhatsApp-bericht',
+    waText: 'Hallo,%20ik%20wil%20graag%20informatie%20over%20uw%20diensten',
+  },
+  de: {
+    metaTitle: 'Kontakt',
+    metaDesc: 'Kontaktieren Sie Reina Multiservicios für ein unverbindliches Angebot zur Industriereinigung, Bodenpolierung oder Oberflächenbehandlung in Alicante.',
+    h1: 'Kontaktieren Sie uns',
+    callTitle: 'Rufen Sie uns an!',
+    callDesc: 'Wir beantworten gerne Ihre Fragen oder erstellen Ihnen direkt ein Angebot.',
+    formTitle: 'Informationen oder unverbindliches Angebot anfordern',
+    name: 'Name', namePlaceholder: 'Ihr Name',
+    phone: 'Telefon', phonePlaceholder: 'z. B. +49 170 1234567',
+    email: 'E-Mail', emailPlaceholder: 'name@email.de',
+    message: 'Nachricht', messagePlaceholder: 'Beschreiben Sie Ihr Anliegen oder die gewünschte Leistung',
+    privacy: 'Ich habe die',
+    privacyLink: 'Datenschutzerklärung',
+    privacySuffix: ' gelesen und akzeptiere sie',
+    send: 'Nachricht senden',
+    waTitle: 'Lieber per WhatsApp?',
+    waDesc: 'Schreiben Sie uns direkt — wir melden uns so schnell wie möglich zurück!',
+    waBtn: 'Per WhatsApp schreiben',
+    waText: 'Hallo,%20ich%20möchte%20Informationen%20über%20Ihre%20Leistungen',
+  },
+  no: {
+    metaTitle: 'Kontakt',
+    metaDesc: 'Kontakt Reina Multiservicios for et uforpliktende tilbud på industrirengjøring, gulvpolering eller overflatebehandling i Alicante og på Costa Blanca.',
+    h1: 'Kontakt oss',
+    callTitle: 'Ring oss!',
+    callDesc: 'Vi svarer gjerne på spørsmålene dine eller setter opp et tilbud med en gang.',
+    formTitle: 'Be om informasjon eller et uforpliktende tilbud',
+    name: 'Navn', namePlaceholder: 'Navnet ditt',
+    phone: 'Telefon', phonePlaceholder: 'f.eks. +47 900 00 000',
+    email: 'E-post', emailPlaceholder: 'navn@epost.no',
+    message: 'Melding', messagePlaceholder: 'Fortell oss hva du trenger eller hvilken tjeneste du er interessert i',
+    privacy: 'Jeg har lest og godtar',
+    privacyLink: 'personvernerklæringen',
+    privacySuffix: '',
+    send: 'Send melding',
+    waTitle: 'Foretrekker du WhatsApp?',
+    waDesc: 'Send oss en direktemelding — vi svarer så raskt vi kan!',
+    waBtn: 'Send melding på WhatsApp',
+    waText: 'Hei,%20jeg%20ønsker%20informasjon%20om%20tjenestene%20deres',
+  },
+} satisfies Record<LocalizedLanguage, Record<string, string>>)[lang];
 
 const phoneLink = company.phoneList[0].phoneLink;
 const phoneNumber = company.phoneList[0].phoneNumber;
@@ -110,7 +170,7 @@ const phoneNumber = company.phoneList[0].phoneNumber;
             <input type="checkbox" name="acepto" required class="checkbox checkbox-primary mt-1" />
             <span class="label-text text-sm">
               {t.privacy}
-              <a href="/legal/politica-privacidad/" class="link link-primary" target="_blank">{t.privacyLink} {ui('legal.inSpanish')}</a>.
+              <a href="/legal/politica-privacidad/" class="link link-primary" target="_blank">{t.privacyLink} {ui('legal.inSpanish')}</a>{t.privacySuffix ?? ''}.
             </span>
           </label>
         </div>

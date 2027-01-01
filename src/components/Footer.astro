@@ -5,12 +5,14 @@ import InstagramIcon from '../icons/InstagramIcon.svg';
 import { company } from '../data/company';
 import { getCollection } from 'astro:content';
 import { useTranslations, defaultLang, type Language } from '../i18n/ui';
+import { getLocaleConfig, getUrlPrefix } from '../i18n/locales';
 
 const lang = (Astro.currentLocale ?? defaultLang) as Language;
 const t = useTranslations(lang);
-const urlPrefix = lang === defaultLang ? '' : `/${lang}`;
+const localeConfig = getLocaleConfig(lang);
+const urlPrefix = getUrlPrefix(lang);
 
-const collectionName = lang === 'ru' ? 'services-ru' : lang === 'en' ? 'services-en' : 'services';
+const collectionName = localeConfig.servicesCollection;
 const services = (await getCollection(collectionName))
   .sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
 ---
@@ -77,7 +79,7 @@ const services = (await getCollection(collectionName))
       <div class="flex justify-center">
         <div class="w-full max-w-md aspect-video">
           <iframe
-            src={`https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d618.7106604106074!2d-0.13172895148461938!3d38.60042357957572!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd62038cb02e8f9f%3A0xd21af1c4fadd67f!2sReina%20Multiservicios%20Costablanca!5e0!3m2!1s${t('footer.mapsLang')}!2s${t('footer.mapsRegion')}!4v1764847937291!5m2!1s${t('footer.mapsLang')}!2s${t('footer.mapsRegion')}`}
+            src={`https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d618.7106604106074!2d-0.13172895148461938!3d38.60042357957572!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd62038cb02e8f9f%3A0xd21af1c4fadd67f!2sReina%20Multiservicios%20Costablanca!5e0!3m2!1s${localeConfig.mapsLang}!2s${localeConfig.mapsRegion}!4v1764847937291!5m2!1s${localeConfig.mapsLang}!2s${localeConfig.mapsRegion}`}
             class="w-full h-full rounded-lg border-0"
             allowfullscreen
             loading="lazy"

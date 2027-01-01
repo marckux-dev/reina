@@ -7,13 +7,13 @@ import TrabajosCiudad from "../../components/TrabajosCiudad.astro";
 import ParallaxService from "../../components/ParallaxService.astro";
 import FaqService from "../../components/FaqService.astro";
 import ContactButton from "../../components/ContactButton.astro";
+import { localizedStaticPaths, type LocalizedLanguage } from "../../i18n/locales";
 
-export const getStaticPaths = (() => [
-  { params: { lang: "en" } },
-  { params: { lang: "ru" } },
-]) satisfies GetStaticPaths;
+export function getStaticPaths() {
+  return localizedStaticPaths;
+}
 
-const lang = Astro.params.lang as "en" | "ru";
+const lang = Astro.params.lang as LocalizedLanguage;
 const p = `/${lang}`;
 const siteUrl = "https://reinamultiservicios.es";
 const pageUrl = `${siteUrl}${p}/pulido-suelos-altea/`;
@@ -26,7 +26,7 @@ const imagesMap = import.meta.glob<ImageMetadata>(
 );
 const ogImageMeta = imagesMap[`../../assets/images/${ogImageName}`];
 
-const t = {
+const t = ({
   en: {
     title: "Floor Polishing in Altea | Marble and Travertine",
     description:
@@ -145,7 +145,184 @@ const t = {
       },
     ],
   },
-}[lang];
+  nl: {
+    title: "Vloeren polijsten in Altea | Marmer & travertijn",
+    description:
+      "Vloeren polijsten, kristalliseren en restaureren in Altea: marmer, travertijn en natuursteen in woningen, villa's in Altea Hills en complexen. Gratis inspectie.",
+    h1: "Vloeren polijsten en restaureren in Altea",
+    subtitle:
+      "Wij polijsten, kristalliseren en restaureren marmer, travertijn en natuursteen in woningen en complexen in Altea.",
+    serviceName: "Vloeren polijsten en restaureren in Altea",
+    serviceType: "Vloeren polijsten",
+    crumbs: { home: "Home", services: "Diensten", parent: "Polijsten & kristalliseren", page: "Vloeren polijsten in Altea" },
+    body: [
+      `<p>Bij <strong>Reina Multiservicios</strong> verzorgen wij <strong>vloeren polijsten, kristalliseren en restaureren in Altea</strong>. Wij werken met marmer, travertijn, kalksteen, terrazzo en natuursteen en herstellen de vlakheid en oorspronkelijke uitstraling met slijpen, voegen herstellen, diamantslijpen en beschermende behandelingen. Vanuit La Nucía, vlak naast Altea, werken wij zowel in de oude binnenstad als in de villawijken op de heuvels.</p>`,
+      `<p>Met ruim 30 jaar ervaring stemmen wij elk project af op het materiaal en de stijl van de woning: van een matte afwerking die past bij een historisch huis tot een hoogglans gekristalliseerde vloer in een moderne villa.</p>`,
+      `<h2>Marmer en natuursteen polijsten in Altea</h2>
+      <p><strong>Marmer polijsten in Altea</strong> geeft vloeren met krassen, doffe plekken en slijtage weer een glad, doorlopend oppervlak. Bij vloeren van <strong>natuursteen en kalksteen</strong>, die veel voorkomen in de architectuur van Altea, gebruiken wij specifieke schuurmiddelen en producten omdat deze materialen anders reageren dan standaard marmer.</p>`,
+      `<h2>Restauratie van travertijn in de oude binnenstad</h2>
+      <p>In de <strong>oude binnenstad van Altea</strong> hebben wij <strong>travertijnvloeren</strong> gerestaureerd met open voegen, poriën en jarenlang opgebouwde vlekken. Het proces omvat slijpen, het vullen en opvoegen van gaten en voegen, stapsgewijs polijsten en een <strong>hydrofoberende behandeling</strong> die beschermt tegen vocht en het dagelijkse schoonmaken vergemakkelijkt, zonder de natuurlijke structuur of adering te veranderen.</p>`,
+      `<h2>Kristalliseren en opglanzen: hoogglans of mat</h2>
+      <p>Afhankelijk van het gewenste resultaat passen wij <strong>kristallisatie</strong> toe voor een glanzende, slijtvaste beschermlaag, of lichter <strong>opglanzen</strong> voor onderhoud. Wij kunnen ook kiezen voor een <strong>matte of zijdeglans</strong> afwerking, passend bij natuurstenen huizen en de traditionele mediterrane stijl.</p>`,
+      `<h2>Vloeren polijsten in villa's in Altea Hills</h2>
+      <p>In <strong>Altea Hills</strong>, Sierra de Altea en La Vella polijsten en kristalliseren wij grote oppervlakken marmer en natuursteen in luxe villa's. Wij werken gefaseerd zodat ruimtes bruikbaar blijven en de vloer nog dezelfde dag beloopbaar is.</p>`,
+      `<h2>Appartementencomplexen en VvE's</h2>
+      <p>In entrees, overlopen en gemeenschappelijke ruimtes van gebouwen in Altea herstellen wij door loopverkeer versleten marmer- en terrazzovloeren en stellen wij een periodiek onderhoudsplan op met een duidelijke offerte voor het bestuur of de beheerder.</p>`,
+      `<h2>Werkgebied in Altea</h2>
+      <p>Wij werken in de hele gemeente: de oude binnenstad, Altea la Vella, Altea Hills, Sierra de Altea, de havenzone en Bellaguarda. Daarnaast werken wij regelmatig in <a href="${p}/pulido-suelos-benidorm/">Benidorm</a>, La Nucía, Calpe, l'Alfàs del Pi, Callosa d'en Sarrià en Alicante stad.</p>`,
+    ],
+    cta: "Offerte voor vloeren polijsten in Altea",
+    worksTitle: "Uitgevoerde vloerprojecten in Altea",
+    slogan: "Vloeren in Altea met precisie gerestaureerd",
+    related: `<p>Op zoek naar een andere behandeling? Bekijk onze algemene dienst <a href="${p}/servicios/pulido-cristalizado-superficies/">oppervlakken polijsten en kristalliseren</a>, of onze <a href="${p}/servicios/tratamientos-superficies/">vloer- en oppervlaktebehandelingen</a> en <a href="${p}/servicios/limpieza-cristales/">glasbewassing</a> in Altea en aan de Costa Blanca.</p>`,
+    faqTitle: "Veelgestelde vragen over vloeren polijsten in Altea",
+    faqs: [
+      {
+        question: "Kunt u een travertijn- of natuursteenvloer in Altea restaureren?",
+        answer:
+          "Ja. Travertijn, kalksteen en natuursteen komen veel voor in de oude binnenstad van Altea en in villa's in de omgeving. Deze materialen zijn poreuzer en gevoeliger dan standaard marmer. Wij slijpen, vullen en voegen poriën en voegen bij, polijsten stapsgewijs en brengen een beschermende hydrofoberende behandeling aan met behoud van het oorspronkelijke karakter.",
+      },
+      {
+        question: "Kan ik een matte afwerking kiezen in plaats van hoogglans?",
+        answer:
+          "Ja. Wij stemmen de korrelgrootte en nabehandeling af op uw wens: van mat of zijdeglans, ideaal voor historische en rustieke woningen, tot een spiegelglanzende kristallisatie. Tijdens de inspectie op locatie kiezen wij samen wat het best past bij het materiaal en de stijl van de woning.",
+      },
+      {
+        question: "Werkt u in villa's in Altea Hills?",
+        answer:
+          "Ja. Wij polijsten en kristalliseren grote oppervlakken marmer en steen in villa's in Altea Hills, Sierra de Altea en La Vella en stemmen de planning af met het huispersoneel of de onderhoudsdienst om overlast te beperken.",
+      },
+      {
+        question: "Wat kost het polijsten van een vloer in Altea?",
+        answer:
+          "Dat hangt af van het oppervlak, het materiaal, de staat van de vloer en het benodigde proces. Wij komen gratis langs in Altea om de vloer te beoordelen en een vaste, vrijblijvende offerte op te stellen.",
+      },
+      {
+        question: "Geeft polijsten binnenshuis veel stof?",
+        answer:
+          "Wij werken met machines met stofafzuiging die het grootste deel van het stof tijdens het slijpen en polijsten direct opvangen. Daarnaast dekken wij meubels en doorgangen zorgvuldig af.",
+      },
+    ],
+  },
+  de: {
+    title: "Böden polieren in Altea | Marmor & Travertin",
+    description:
+      "Böden polieren, kristallisieren und restaurieren in Altea: Marmor, Travertin und Naturstein in Häusern, Villen in Altea Hills und Anlagen. Gratis Besichtigung.",
+    h1: "Böden polieren und restaurieren in Altea",
+    subtitle:
+      "Wir polieren, kristallisieren und restaurieren Marmor, Travertin und Naturstein in Häusern und Wohnanlagen in Altea.",
+    serviceName: "Böden polieren und restaurieren in Altea",
+    serviceType: "Bodenpolieren",
+    crumbs: { home: "Startseite", services: "Leistungen", parent: "Polieren & Kristallisieren", page: "Böden polieren in Altea" },
+    body: [
+      `<p>Bei <strong>Reina Multiservicios</strong> führen wir das <strong>Polieren, Kristallisieren und Restaurieren von Böden in Altea</strong> durch. Wir bearbeiten Marmor, Travertin, Kalkstein, Terrazzo und Naturstein und stellen Planlage sowie ursprüngliche Optik durch Schleifen, Verfugen, Diamantschliff und Schutzbehandlungen wieder her. Von La Nucía aus sind wir ganz nah an Altea und arbeiten sowohl in der Altstadt als auch in den Villengebieten an den Hängen.</p>`,
+      `<p>Mit über 30 Jahren Erfahrung stimmen wir jeden Auftrag auf Material und Stil des Hauses ab: von einer matten Optik für historische Gebäude bis zur hochglänzenden Kristallisation in modernen Villen.</p>`,
+      `<h2>Marmor und Naturstein polieren in Altea</h2>
+      <p><strong>Marmor polieren in Altea</strong> bringt verkratzten, matten und abgenutzten Böden wieder eine glatte, durchgehende Oberfläche zurück. Auf <strong>Naturstein- und Kalksteinböden</strong>, die für Altea typisch sind, verwenden wir abgestimmte Schleifmittel und Produkte, da diese Materialien empfindlicher reagieren als gewöhnlicher Marmor.</p>`,
+      `<h2>Travertin-Restaurierung in der Altstadt</h2>
+      <p>In der <strong>Altstadt von Altea</strong> haben wir <strong>Travertinböden</strong> mit offenen Fugen, Poren und über Jahrzehnte entstandenen Flecken restauriert. Der Ablauf umfasst Schleifen, Spachteln und Verfugen von Löchern und Fugen, stufenweises Polieren sowie eine <strong>hydrophobierende Behandlung</strong>, die vor Feuchtigkeit schützt und die tägliche Pflege erleichtert, ohne Textur oder natürliche Maserung zu verändern.</p>`,
+      `<h2>Kristallisation und Aufpolieren: Glanz oder matt</h2>
+      <p>Je nach gewünschter Wirkung tragen wir eine <strong>Kristallisation</strong> als glänzende, strapazierfähige Schutzschicht auf oder polieren den Boden zur Pflege leicht auf. Ebenso ist ein <strong>mattes oder seidenglänzendes</strong> Finish möglich — passend zu Steinhäusern und traditionell mediterraner Architektur.</p>`,
+      `<h2>Bodenbearbeitung in Villen in Altea Hills</h2>
+      <p>In <strong>Altea Hills</strong>, Sierra de Altea und La Vella polieren und kristallisieren wir großflächige Marmor- und Natursteinböden in gehobenen Villen. Wir arbeiten in Etappen, sodass Räume nutzbar bleiben und der Boden noch am selben Tag begehbar ist.</p>`,
+      `<h2>Eigentümergemeinschaften und Wohnanlagen</h2>
+      <p>In Eingängen, Fluren und Gemeinschaftsflächen in Altea sanieren wir abgenutzte Marmor- und Terrazzoböden und schlagen einen regelmäßigen Pflegeplan mit transparentem Angebot für Hausverwaltung oder Eigentümergemeinschaft vor.</p>`,
+      `<h2>Einsatzgebiet in Altea</h2>
+      <p>Wir sind in der gesamten Gemeinde tätig: Altstadt, Altea la Vella, Altea Hills, Sierra de Altea, Hafenviertel und Bellaguarda. Regelmäßig arbeiten wir auch in <a href="${p}/pulido-suelos-benidorm/">Benidorm</a>, La Nucía, Calpe, l'Alfàs del Pi, Callosa d'en Sarrià und Alicante.</p>`,
+    ],
+    cta: "Angebot für Bodenpolieren in Altea",
+    worksTitle: "Abgeschlossene Bodenprojekte in Altea",
+    slogan: "Böden in Altea präzise restauriert",
+    related: `<p>Suchen Sie eine andere Behandlung? Entdecken Sie unsere allgemeine Leistung <a href="${p}/servicios/pulido-cristalizado-superficies/">Oberflächen polieren und kristallisieren</a> sowie <a href="${p}/servicios/tratamientos-superficies/">Oberflächenbehandlungen</a> und <a href="${p}/servicios/limpieza-cristales/">Glasreinigung</a> in Altea und an der Costa Blanca.</p>`,
+    faqTitle: "Häufige Fragen zum Bodenpolieren in Altea",
+    faqs: [
+      {
+        question: "Können Sie einen Travertin- oder Natursteinboden in Altea restaurieren?",
+        answer:
+          "Ja. Travertin, Kalkstein und Naturstein sind in der Altstadt von Altea und in umliegenden Villen häufig zu finden. Diese Materialien sind poröser und empfindlicher als klassischer Marmor. Wir schleifen, spachteln und verfugen Poren und Fugen, polieren stufenweise und tragen eine schützende Hydrophobierung auf, die den Charakter des Bodens bewahrt.",
+      },
+      {
+        question: "Ist ein mattes Finish statt Hochglanz möglich?",
+        answer:
+          "Ja. Wir passen Körnung und Schlussbehandlung genau an: von matt oder seidenglänzend für historische und rustikale Häuser bis zur hochglänzenden Kristallisation. Die Wahl treffen wir gemeinsam bei der Vor-Ort-Besichtigung.",
+      },
+      {
+        question: "Arbeiten Sie in Villen in Altea Hills?",
+        answer:
+          "Ja. Wir polieren und kristallisieren große Marmor- und Natursteinflächen in Villen in Altea Hills, Sierra de Altea und La Vella und stimmen den Ablauf mit dem Hauspersonal oder dem Objektbetreuer ab.",
+      },
+      {
+        question: "Was kostet das Polieren eines Bodens in Altea?",
+        answer:
+          "Das hängt von Fläche, Material, Zustand und erforderlichem Verfahren ab. Wir kommen kostenlos nach Altea, begutachten den Boden und erstellen ein unverbindliches Festangebot.",
+      },
+      {
+        question: "Entsteht beim Polieren in Innenräumen viel Staub?",
+        answer:
+          "Wir arbeiten mit Maschinen samt Absauganlage, die den Großteil des Staubs direkt während des Schleifens und Polierens auffangen. Zudem schützen wir Möbel und Laufwege sorgfältig.",
+      },
+    ],
+  },
+  no: {
+    title: "Gulvpolering i Altea | Marmor og travertin",
+    description:
+      "Gulvpolering, krystallisering og restaurering i Altea: marmor, travertin og naturstein i boliger, villaer i Altea Hills og sameier. Gratis befaring.",
+    h1: "Gulvpolering og restaurering i Altea",
+    subtitle:
+      "Vi polerer, krystalliserer og restaurerer marmor, travertin og naturstein i boliger og sameier i Altea.",
+    serviceName: "Gulvpolering og restaurering i Altea",
+    serviceType: "Gulvpolering",
+    crumbs: { home: "Hjem", services: "Tjenester", parent: "Polering og krystallisering", page: "Gulvpolering i Altea" },
+    body: [
+      `<p>Hos <strong>Reina Multiservicios</strong> utfører vi <strong>gulvpolering, krystallisering og restaurering i Altea</strong>. Vi jobber med marmor, travertin, kalkstein, terrazzo og naturstein, og får tilbake jevnhet og opprinnelig uttrykk gjennom sliping, fuging, diamantsliping og beskyttende behandlinger. Vi holder til i La Nucía rett ved Altea og jobber både i gamlebyen og i villaområdene i høyden.</p>`,
+      `<p>Med over 30 års erfaring tilpasser vi hvert oppdrag etter materialet og stilen i boligen: fra en matt overflate som respekterer preget i et historisk hus, til en speilblank krystallisert finish i en moderne villa.</p>`,
+      `<h2>Polering av marmor og naturstein i Altea</h2>
+      <p><strong>Polering av marmor i Altea</strong> gir gulv med riper, matte partier og slitasje tilbake en glatt, sammenhengende overflate. På <strong>naturstein og kalkstein</strong>, som er vanlig i arkitekturen i Altea, bruker vi tilpassede slipemidler og produkter fordi disse materialene oppfører seg annerledes enn vanlig marmor.</p>`,
+      `<h2>Restaurering av travertin i gamlebyen</h2>
+      <p>I <strong>gamlebyen i Altea</strong> har vi restaurert <strong>travertingulv</strong> med åpne fuger, porer og flekker fra mange års bruk. Prosessen omfatter sliping, fylling og fuging av hull og fuger, trinnvis polering og en <strong>vannavstøtende behandling</strong> som beskytter mot fukt og gjør daglig vask enklere, uten å endre steinens naturlige struktur eller åring.</p>`,
+      `<h2>Krystallisering og oppolering: blank eller matt</h2>
+      <p>Avhengig av ønsket uttrykk påfører vi <strong>krystallisering</strong>, som gir et blankt og slitesterkt beskyttelseslag, eller lettere <strong>oppolering</strong> for vedlikehold. Vi kan også levere en <strong>matt eller sateng</strong> finish, som passer spesielt godt til steinhus og klassisk middelhavsstil.</p>`,
+      `<h2>Gulvpolering i villaer i Altea Hills</h2>
+      <p>I <strong>Altea Hills</strong>, Sierra de Altea og La Vella polerer og krystalliserer vi store flater av marmor og naturstein i eksklusive villaer. Vi jobber etappevis slik at rom kan brukes underveis, og gulvet kan tråkkes på samme dag.</p>`,
+      `<h2>Sameier og borettslag</h2>
+      <p>I inngangspartier, reposer og fellesarealer i bygninger i Altea restaurerer vi slitte marmor- og terrazzogulv og setter opp en jevnlig vedlikeholdsplan med et oversiktlig tilbud til styret eller forretningsføreren.</p>`,
+      `<h2>Områder vi dekker i Altea</h2>
+      <p>Vi dekker hele kommunen: gamlebyen, Altea la Vella, Altea Hills, Sierra de Altea, havneområdet og Bellaguarda. Vi jobber også jevnlig i <a href="${p}/pulido-suelos-benidorm/">Benidorm</a>, La Nucía, Calpe, l'Alfàs del Pi, Callosa d'en Sarrià og Alicante by.</p>`,
+    ],
+    cta: "Be om tilbud på gulvpolering i Altea",
+    worksTitle: "Utførte gulvpoleringsoppdrag i Altea",
+    slogan: "Gulv i Altea restaurert med presisjon",
+    related: `<p>Ser du etter en annen behandling? Se vår generelle tjeneste for <a href="${p}/servicios/pulido-cristalizado-superficies/">polering og krystallisering av overflater</a>, eller våre <a href="${p}/servicios/tratamientos-superficies/">overflatebehandlinger</a> og <a href="${p}/servicios/limpieza-cristales/">vinduspuss</a> i Altea og på Costa Blanca.</p>`,
+    faqTitle: "Ofte stilte spørsmål om gulvpolering i Altea",
+    faqs: [
+      {
+        question: "Kan dere restaurere et travertin- eller natursteingulv i Altea?",
+        answer:
+          "Ja. Travertin, kalkstein og naturstein er vanlig i gamlebyen i Altea og i villaer i området. Disse materialene er mer porøse og sårbare enn vanlig marmor. Vi sliper, fyller og fuger porer og fuger, polerer trinnvis og påfører vannavstøtende beskyttelse med respekt for gulvets opprinnelige preg.",
+      },
+      {
+        question: "Kan jeg få en matt finish i stedet for blank?",
+        answer:
+          "Ja. Vi tilpasser korning og sluttbehandling for å oppnå alt fra matt eller sateng finish, som kler historiske og rustikke hjem, til speilblank krystallisering. Vi velger løsning sammen på befaring ut fra materialet og stilen i boligen.",
+      },
+      {
+        question: "Jobber dere i villaer i Altea Hills?",
+        answer:
+          "Ja. Vi polerer og krystalliserer store arealer med marmor og stein i villaer i Altea Hills, Sierra de Altea og La Vella, og koordinerer arbeidet med ansatte eller vaktmester for minst mulig forstyrrelse.",
+      },
+      {
+        question: "Hva koster det å polere et gulv i Altea?",
+        answer:
+          "Det avhenger av arealet, materialet, tilstanden på gulvet og prosessen som trengs. Vi kommer på gratis befaring i Altea for å vurdere gulvet og gi deg et fast, uforpliktende tilbud.",
+      },
+      {
+        question: "Blir det mye støv ved polering innendørs?",
+        answer:
+          "Vi bruker maskiner med støvavsug som fanger opp mesteparten av støvet under sliping og polering. I tillegg dekker vi til møbler og passasjer slik at arbeidet blir så rent som mulig.",
+      },
+    ],
+  },
+} satisfies Record<LocalizedLanguage, Record<string, unknown>>)[lang];
 ---
 
 <MainLayout title={t.title} description={t.description} ogImage={ogImageMeta?.src}>

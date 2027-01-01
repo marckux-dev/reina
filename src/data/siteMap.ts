@@ -1,4 +1,5 @@
 import { useTranslations, defaultLang, type Language } from '../i18n/ui';
+import { getUrlPrefix } from '../i18n/locales';
 
 export interface SitePage {
   url: string;
@@ -12,7 +13,7 @@ export interface SiteMap {
 
 export function getLocalizedSiteMap(lang: Language): SiteMap {
   const t = useTranslations(lang);
-  const prefix = lang === defaultLang ? '' : `/${lang}`;
+  const prefix = getUrlPrefix(lang);
   const url = (path: string) => `${prefix}${path}`;
 
   return {
